@@ -18,6 +18,8 @@ npm run preview
 
 The build also creates `dist/404.html` for GitHub Pages SPA route fallback.
 
+For GitHub Pages deployment, set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and deploys `dist`.
+
 ## Content
 
 - Add or edit sections in `src/config/sections.config.ts`.
