@@ -2429,11 +2429,13 @@ footer a:hover {
     z-index: 70;
     left: 0;
     top: 56px;
-    width: min(290px, 86vw);
+    width: min(320px, calc(100vw - 48px));
     height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
     transform: translateX(-100%);
     box-shadow: 20px 0 60px rgba(0, 0, 0, .35);
-    transition: .22s;
+    transition: transform .22s;
+    overscroll-behavior: contain;
   }
 
   .left-sidebar.open {
@@ -2441,12 +2443,14 @@ footer a:hover {
   }
 
   .left-sidebar.closed {
-    width: min(290px, 86vw);
+    width: min(320px, calc(100vw - 48px));
   }
 
   .left-sidebar.closed .left-collapse {
     left: calc(100% + 10px);
     top: 10px;
+    width: 40px;
+    height: 40px;
   }
 
   .left-sidebar.closed .sidebar-inner {
@@ -2463,14 +2467,18 @@ footer a:hover {
     z-index: 70;
     right: 0;
     top: 56px;
-    width: min(260px, 86vw);
+    width: min(300px, calc(100vw - 48px));
     height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
     box-shadow: -20px 0 60px rgba(0, 0, 0, .35);
+    overscroll-behavior: contain;
   }
 
   .right-collapse {
     right: auto;
     left: -13px;
+    width: 40px;
+    height: 40px;
   }
 
   .center-pane {

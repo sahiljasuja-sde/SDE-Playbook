@@ -59,6 +59,17 @@ function folderLabel(value: string) {
     .replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
 }
 
+function useMobileLayout() {
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)')
+    const update = (event: MediaQueryListEvent) => setIsMobile(event.matches)
+    mediaQuery.addEventListener('change', update)
+    return () => mediaQuery.removeEventListener('change', update)
+  }, [])
+  return isMobile
+}
+
 function TopicLinks({ items }: { items: Topic[] }) {
   return <div className="topic-links">{items.map((topic) => {
     const status = getTopicStatus(topic.section, topic.slug)
@@ -68,7 +79,7 @@ function TopicLinks({ items }: { items: Topic[] }) {
 
 function FolderGroups({ folders, expanded, setExpanded, depth = 0 }: { folders: TopicFolderNode[]; expanded: Record<string, boolean>; setExpanded: (update: (old: Record<string, boolean>) => Record<string, boolean>) => void; depth?: number }) {
   return folders.map((folder) => {
-    const isOpen = expanded[folder.path] !== false
+    const isOpen = expanded[folder.path] === true
     return <div className={`topic-group topic-folder depth-${depth}`} key={folder.path}>
       <button className="group-title" onClick={() => setExpanded((old) => ({ ...old, [folder.path]: !isOpen }))}>
         <ChevronRight size={13} className={isOpen ? 'rotated' : ''} />
@@ -267,13 +278,26 @@ function SectionLandingPage({ sectionSlug }: { sectionSlug: string }) {
   </main>
 }
 
-function LeftSidebar({ sectionSlug, open, setOpen }: { sectionSlug: string; open: boolean; setOpen: (v: boolean) => void }) {
+function LeftSidebar({ sectionSlug, activeTopicSlug, open, setOpen }: { sectionSlug: string; activeTopicSlug: string; open: boolean; setOpen: (v: boolean) => void }) {
   const section = getSection(sectionSlug)
   const sectionTopics = getTopicsForSection(sectionSlug)
+  const activeTopic = getTopic(sectionSlug, activeTopicSlug)
   const [filter, setFilter] = useState('')
   const [difficulty, setDifficulty] = useState('All')
   const [revisionOnly, setRevisionOnly] = useState(false)
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const activeFolders = activeTopic?.folderPath.map((_, index) => {
+    const path = activeTopic.folderPath.slice(0, index + 1).join('/')
+    return [path, true]
+  }) || []
+  const defaultExpanded = Object.fromEntries(activeFolders)
+  const [folderExpansion, setFolderExpansion] = useState<{ topicSlug: string; folders: Record<string, boolean> }>({
+    topicSlug: activeTopicSlug,
+    folders: defaultExpanded,
+  })
+  const expanded = folderExpansion.topicSlug === activeTopicSlug ? folderExpansion.folders : defaultExpanded
+  const setExpanded = (update: (old: Record<string, boolean>) => Record<string, boolean>) => {
+    setFolderExpansion({ topicSlug: activeTopicSlug, folders: update(expanded) })
+  }
   const visibleTopics = sectionTopics.filter((topic) =>
     topic.frontmatter.title.toLowerCase().includes(filter.toLowerCase())
     && (difficulty === 'All' || topic.frontmatter.difficulty === difficulty)
@@ -361,6 +385,10 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
   const [highlightMessage, setHighlightMessage] = useState('')
 
   const navigateTopic = useNavigate()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location.pathname])
 
   useEffect(() => {
     if (topic) {
@@ -453,17 +481,41 @@ function SectionPage({ leftOpen, setLeftOpen, rightOpen, setRightOpen, rightMobi
   const isComingSoon = sectionSlug === 'ai-assisted' || sectionSlug === 'experiences'
   if (isComingSoon && slug) return <Navigate to={`/${sectionSlug}`} replace />
   if (!slug || isComingSoon) return <SectionLandingPage sectionSlug={sectionSlug}/>
-  return <><LeftSidebar sectionSlug={sectionSlug} open={leftOpen} setOpen={setLeftOpen}/><main className="center-pane"><TopicPage setRightOpenMobile={setRightMobileOpen}/></main><RightToc open={rightOpen} setOpen={setRightOpen} mobileOpen={rightMobileOpen} setMobileOpen={setRightMobileOpen}/></>
+  return <><LeftSidebar sectionSlug={sectionSlug} activeTopicSlug={slug} open={leftOpen} setOpen={setLeftOpen}/><main className="center-pane"><TopicPage setRightOpenMobile={setRightMobileOpen}/></main><RightToc open={rightOpen} setOpen={setRightOpen} mobileOpen={rightMobileOpen} setMobileOpen={setRightMobileOpen}/></>
 }
 
 function AppShell() {
+  const location = useLocation()
+  const isMobile = useMobileLayout()
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
   const [leftOpen, setLeftOpen] = useState(() => localStorage.getItem('sidebar-open-v2') === 'true')
+  const [collapsedSidebarPath, setCollapsedSidebarPath] = useState('')
+  const [mobileSidebar, setMobileSidebar] = useState<{ pathname: string; open: boolean }>({ pathname: location.pathname, open: false })
+  const isTopicRoute = location.pathname.split('/').filter(Boolean).length > 1
   const [rightOpen, setRightOpen] = useState(() => window.innerWidth >= 768 ? localStorage.getItem('toc-open') !== 'false' : false)
-  const [rightMobileOpen, setRightMobileOpen] = useState(false)
+  const [rightMobileOpen, setRightMobileOpenState] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [toast, setToast] = useState('')
   const importRef = useRef<HTMLInputElement>(null)
+  const sidebarOpen = isMobile
+    ? mobileSidebar.pathname === location.pathname && mobileSidebar.open
+    : isTopicRoute ? collapsedSidebarPath !== location.pathname : leftOpen
+  const setSidebarOpen = (open: boolean) => {
+    if (isMobile) {
+      setMobileSidebar({ pathname: location.pathname, open })
+      if (open) setRightMobileOpenState(false)
+      return
+    }
+    if (isTopicRoute) {
+      setCollapsedSidebarPath(open ? '' : location.pathname)
+      return
+    }
+    setLeftOpen(open)
+  }
+  const setRightMobileOpen = (open: boolean) => {
+    if (isMobile && open) setMobileSidebar({ pathname: location.pathname, open: false })
+    setRightMobileOpenState(open)
+  }
 
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('theme', theme) }, [theme])
   useEffect(() => localStorage.setItem('sidebar-open-v2', String(leftOpen)), [leftOpen])
@@ -501,7 +553,7 @@ function AppShell() {
     }
   }
 
-  return <div className="app-shell"><Header theme={theme} setTheme={setTheme} openSearch={() => setSearchOpen(true)} onExport={exportProgress} onImport={() => importRef.current?.click()}/><input ref={importRef} className="hidden-file-input" type="file" accept="application/json,.json" onChange={importProgress}/><div className="layout-grid"><Routes><Route path="/" element={<LandingPage/>}/><Route path="/workspace" element={<StudyDesk/>}/><Route path="/:section/*" element={<SectionPage leftOpen={leftOpen} setLeftOpen={setLeftOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="/:section" element={<SectionPage leftOpen={leftOpen} setLeftOpen={setLeftOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></div><footer><strong>SDE Playbook</strong><span>Sahil Jasuja</span><a href="https://www.linkedin.com/in/sahiljasuja01/" target="_blank" rel="noreferrer">LinkedIn</a></footer><SearchModal open={searchOpen} close={() => setSearchOpen(false)}/>{toast && <div className="toast">{toast}</div>}</div>
+  return <div className="app-shell"><Header theme={theme} setTheme={setTheme} openSearch={() => setSearchOpen(true)} onExport={exportProgress} onImport={() => importRef.current?.click()}/><input ref={importRef} className="hidden-file-input" type="file" accept="application/json,.json" onChange={importProgress}/><div className="layout-grid"><Routes><Route path="/" element={<LandingPage/>}/><Route path="/workspace" element={<StudyDesk/>}/><Route path="/:section/*" element={<SectionPage leftOpen={sidebarOpen} setLeftOpen={setSidebarOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="/:section" element={<SectionPage leftOpen={sidebarOpen} setLeftOpen={setSidebarOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></div><footer><strong>SDE Playbook</strong><span>Sahil Jasuja</span><a href="https://www.linkedin.com/in/sahiljasuja01/" target="_blank" rel="noreferrer">LinkedIn</a></footer><SearchModal open={searchOpen} close={() => setSearchOpen(false)}/>{toast && <div className="toast">{toast}</div>}</div>
 }
 
 export default function App() { return <BrowserRouter basename={import.meta.env.BASE_URL}><AppShell/></BrowserRouter> }
