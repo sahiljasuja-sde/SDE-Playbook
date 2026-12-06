@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q21]
 ---
 
-# Q21: Design a Distributed Rate Limiter — Comprehensive SDE2 HLD Interview Guide
+# Q21: Design a Distributed Rate Limiter — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed rate limiter controls request rates across a multi-node cluster—e.g., `100` requests/minute per user, IP, or API key—returning `HTTP 429 Too Many Requests` (with `Retry-After` and `X-RateLimit-*` headers) when limits are exceeded, with **sub-`2 ms` latency overhead** and **high availability**.

@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Core System Design Concepts"
 tags: [hld, system-design, topic-05]
 ---
 
-# CAP Theorem & PACELC — Complete SDE2 Interview Guide
+# CAP Theorem & PACELC — Complete  Interview Guide
 
-In SDE2 interviews, saying "we chose AP over CP" is never enough on its own. Interviewers test whether you understand *what actually happens during a network partition*, why partitions cannot be sacrificed, how real databases (PostgreSQL, Cassandra, DynamoDB, Spanner) tune consistency vs. latency/availability, and how **PACELC** extends CAP to normal non-partitioned operation.
+In  interviews, saying "we chose AP over CP" is never enough on its own. Interviewers test whether you understand *what actually happens during a network partition*, why partitions cannot be sacrificed, how real databases (PostgreSQL, Cassandra, DynamoDB, Spanner) tune consistency vs. latency/availability, and how **PACELC** extends CAP to normal non-partitioned operation.
 
 You should be able to explain:
 - What Consistency (Linearizability), Availability, and Partition Tolerance mean in CAP
@@ -94,7 +94,7 @@ When an AP system allows concurrent writes on both sides of a partition, conflic
 
 ---
 
-## 5. SDE2 Interview Follow-Up Questions & Answers
+## 5.  Interview Follow-Up Questions & Answers
 
 **Q1. Which real-world features require CP vs. AP?**
 - **Require CP:** Bank account balances, ticket/seat booking, inventory deduction, distributed locks, user password resets.
@@ -185,7 +185,7 @@ Spanner combines Paxos groups per shard with **TrueTime** (GPS + atomic clocks w
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Tunable Quorum Key-Value Store & Vector Clock Simulator — SDE2 LLD Implementation
+# C++ Tunable Quorum Key-Value Store & Vector Clock Simulator —  LLD Implementation
 
 We'll implement an in-memory **Distributed Quorum Key-Value Store** in C++17 demonstrating:
 1. $N$ replicas with simulated **network partition isolation** (`setPartitioned(replicaIdx, bool)`)
@@ -470,7 +470,7 @@ g++ -std=c++17 quorum_kv_store.cpp -o quorum_kv_store
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Strict Quorum ($R + W > N$) vs. AP Mode ($W = 1$):** Demonstrates how $W=2, R=2$ on $N=3$ preserves strong consistency across a single-node partition, whereas $W=1$ accepts divergent writes on isolated partitions.
 - **Causal Conflict Detection (`ClockRelation::CONCURRENT`):** When neither vector clock dominates the other, `get()` preserves both siblings so the application layer can merge them (e.g., union of shopping cart items) rather than silently losing data.

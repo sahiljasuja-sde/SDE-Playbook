@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q31]
 ---
 
-# Q31: Design a Real-Time Analytics Platform — Comprehensive SDE2 HLD Interview Guide
+# Q31: Design a Real-Time Analytics Platform — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A real-time event analytics platform ingests high-velocity event streams (e.g., `500,000` events/sec—ad clicks, user interactions, telemetry) and serves low-latency (`< 1s` freshness) aggregations, time-windowed metrics (tumbling, sliding, session windows), and distinct/top-k counts for live dashboards and alerting.

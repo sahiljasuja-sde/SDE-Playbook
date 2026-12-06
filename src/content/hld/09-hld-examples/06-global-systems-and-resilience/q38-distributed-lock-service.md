@@ -5,7 +5,7 @@ subsection: "HLD Examples - Global Systems and Resilience"
 tags: [hld, system-design, example, q38]
 ---
 
-# Q38: Design a Distributed Lock Service (Chubby/ZooKeeper) — Comprehensive SDE2 HLD Interview Guide
+# Q38: Design a Distributed Lock Service (Chubby/ZooKeeper) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed lock and coordination service provides coarse-grained distributed locks, leader election, session leases, ephemeral nodes, and asynchronous watch/notification primitives with **linearizability / strict consistency** across a fault-tolerant consensus cluster—so distributed clients can coordinate safely without split-brain or constant busy-polling.

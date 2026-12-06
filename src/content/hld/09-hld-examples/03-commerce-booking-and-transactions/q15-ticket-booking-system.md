@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q15]
 ---
 
-# Q15: Design a Ticket Booking System (Ticketmaster) — Comprehensive SDE2 HLD Interview Guide
+# Q15: Design a Ticket Booking System (Ticketmaster) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A high-demand ticket booking system enables users to browse events/seat maps, reserve seats temporarily (e.g., for `10` minutes while completing payment), and purchase confirmed tickets under extreme concurrency—such as `100,000` users competing for `10,000` seats simultaneously—with **zero double-booking**.

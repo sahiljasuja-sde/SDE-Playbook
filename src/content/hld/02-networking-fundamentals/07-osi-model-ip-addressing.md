@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Networking Fundamentals"
 tags: [hld, system-design, topic-07]
 ---
 
-# OSI Model & IP Addressing — Complete SDE2 Interview Guide
+# OSI Model & IP Addressing — Complete  Interview Guide
 
-In SDE2 system design interviews, networking fundamentals underpin load balancer selection (L4 vs. L7), VPC subnet sizing (CIDR), NAT exhaustion debugging, TLS termination, and debugging cross-region packet drops.
+In  system design interviews, networking fundamentals underpin load balancer selection (L4 vs. L7), VPC subnet sizing (CIDR), NAT exhaustion debugging, TLS termination, and debugging cross-region packet drops.
 
 You should be able to explain:
 - The 7 OSI layers vs. the 4-layer TCP/IP model and where real infrastructure sits (Switches, Routers, NLB, ALB, API Gateway)
@@ -67,7 +67,7 @@ When an internal service behind a NAT gateway (or an L4 load balancer using SNAT
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why do cloud VPCs sometimes run out of IP addresses during Kubernetes auto-scaling?**
 In container networking modes like AWS VPC CNI, every Pod receives its own VPC private IP from the subnet CIDR. If you provisioned a `/24` subnet (251 usable IPs) and scale to 300 pods, pod scheduling fails with IP exhaustion. Always size VPC subnets generously (e.g., `/16` VPC with `/20` subnets = 4,096 IPs per AZ).
@@ -256,7 +256,7 @@ Design ChoiceAdvantageLimitation / CostIPv4 + Private Subnets + NATUniversal com
 
 <!-- HLD_CODE_TAB -->
 
-# C++ CIDR Subnet Calculator & NAT Ephemeral Port Table — SDE2 LLD Implementation
+# C++ CIDR Subnet Calculator & NAT Ephemeral Port Table —  LLD Implementation
 
 We'll implement a clean **IPv4 CIDR Router & SNAT Connection Table** in C++17 demonstrating:
 1. Bitwise **IPv4 parsing, formatting, and CIDR prefix matching** (`/0` to `/32` with Longest-Prefix Match routing)
@@ -473,7 +473,7 @@ g++ -std=c++17 cidr_nat_engine.cpp -o cidr_nat_engine
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Safe 32-Bit Shift Guard (`prefixLen == 0`):** In C++, shifting a 32-bit unsigned integer by `32` (`~0U << 32`) is **undefined behavior**! Explicitly handling `prefixLen == 0` avoids UB on default routes (`0.0.0.0/0`).
 - **Longest-Prefix Match (LPM):** `RoutingTable::lookup()` picks the matching CIDR with the largest `prefixLen`, mirroring how real L3 IP routers resolve overlapping routes.

@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Networking Fundamentals"
 tags: [hld, system-design, topic-09]
 ---
 
-# Forward Proxy vs. Reverse Proxy — Complete SDE2 Interview Guide
+# Forward Proxy vs. Reverse Proxy — Complete  Interview Guide
 
 Proxies sit on the critical network path of every production architecture—appearing as **Forward Proxies** (egress gateways, corporate firewalls, VPNs) and **Reverse Proxies** (NGINX, Envoy, Cloudflare, API Gateways, Service Mesh sidecars).
 
@@ -63,7 +63,7 @@ Because the backend server sees the Reverse Proxy's internal IP as the TCP peer,
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. How does a Reverse Proxy protect backends from "Slowloris" / slow mobile clients?**
 If a mobile client on a 2G connection takes 30 seconds to upload a 50 KB request body, connecting it directly to an application worker ties up an expensive app thread/DB connection for 30 seconds. A reverse proxy (like NGINX) buffers the full incoming request asynchronously in event-driven memory and only hands it off to the backend worker once complete—keeping backend request duration down to ~15 ms.
@@ -173,7 +173,7 @@ Both a **forward proxy** and a **reverse proxy** act as intermediaries between c
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Layer-7 Reverse Proxy Router with Path Rules, Cache & Header Sanitization — SDE2 LLD Implementation
+# C++ Layer-7 Reverse Proxy Router with Path Rules, Cache & Header Sanitization —  LLD Implementation
 
 We'll implement an in-memory **Layer-7 Reverse Proxy Engine** in C++17 demonstrating:
 1. **Prefix-based L7 Path Routing** (`/products/* -> ProductService`, `/orders/* -> OrderService`)
@@ -375,7 +375,7 @@ g++ -std=c++17 -pthread reverse_proxy.cpp -o reverse_proxy
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Edge Header Sanitization (`req.headers["X-Forwarded-For"] = clientPeerIp`):** Prevents clients from spoofing arbitrary IPs to bypass IP-based rate limits or geo-restrictions downstream.
 - **Longest-Prefix L7 Routing:** Matching `path.rfind(r.pathPrefix, 0) == 0` with `bestLen` ensures specific sub-paths (e.g., `/products/featured`) take precedence over broader prefixes (`/products`).

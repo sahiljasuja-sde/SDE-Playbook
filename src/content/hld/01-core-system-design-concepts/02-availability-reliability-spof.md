@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Core System Design Concepts"
 tags: [hld, system-design, topic-02]
 ---
 
-# Availability, Reliability & Single Point of Failure (SPOF) — Complete SDE2 Interview Guide
+# Availability, Reliability & Single Point of Failure (SPOF) — Complete  Interview Guide
 
-In SDE2 system design interviews, availability and reliability are the primary lenses used to critique your architecture diagram. Every single box without redundancy is a potential Single Point of Failure (SPOF) that an interviewer will ask you to break.
+In  system design interviews, availability and reliability are the primary lenses used to critique your architecture diagram. Every single box without redundancy is a potential Single Point of Failure (SPOF) that an interviewer will ask you to break.
 
 You should be able to explain:
 - Availability vs. reliability (reachable vs. returning uncorrupted, accurate results)
@@ -111,7 +111,7 @@ Even with redundancy, a bug or traffic surge in one feature can take down the en
 
 ---
 
-## 6. SDE2 Interview Follow-Up Questions & Answers
+## 6.  Interview Follow-Up Questions & Answers
 
 **Q1. What is "split-brain" during active-passive failover, and how do you prevent it?**
 If network communication between Primary and Standby breaks while both are still alive, the Standby promotes itself to Primary—resulting in *two* nodes accepting writes and diverging data. Prevent it using **majority quorum consensus** (Raft/Paxos where a partitioned minority cannot elect a leader), **fencing tokens** (monotonically increasing epoch numbers rejected by storage), and **STONITH** (Shoot The Other Node In The Head).
@@ -226,7 +226,7 @@ A **Single Point of Failure (SPOF)** is any single hardware, software, network, 
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Active-Passive Failover Coordinator & Bulkhead Executor — SDE2 LLD Implementation
+# C++ Active-Passive Failover Coordinator & Bulkhead Executor —  LLD Implementation
 
 We'll implement a thread-safe **High-Availability Failover & Bulkhead Manager** in C++17 demonstrating:
 1. Heartbeat-driven **Active-Passive Primary Election** with monotonic **Fencing Tokens (Epoch)** to prevent split-brain writes
@@ -454,7 +454,7 @@ g++ -std=c++17 -pthread ha_failover_bulkhead.cpp -o ha_failover_bulkhead
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Monotonic Fencing Tokens (`currentEpoch`):** Even if `DB-Primary-AZ1` suffers a long GC pause or asymmetric network partition and attempts a delayed write with `epoch=1`, the storage/coordinator rejects it because `currentEpoch` has advanced to `2`.
 - **Exception-Safe Bulkhead Guard:** The local RAII `Guard` struct ensures `inFlight` is always decremented even if `primaryWork()` throws an exception.

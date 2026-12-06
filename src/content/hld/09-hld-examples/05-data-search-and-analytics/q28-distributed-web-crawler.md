@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q28]
 ---
 
-# Q28: Design a Distributed Web Crawler — Comprehensive SDE2 HLD Interview Guide
+# Q28: Design a Distributed Web Crawler — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed web crawler discovers, fetches, parses, deduplicates, and indexes billions of web pages continuously across the internet while respecting per-host **politeness delays (`robots.txt` & crawl rate limits)**, avoiding duplicate visits (**URL frontier & content deduplication**), and handling **spider traps / infinite URLs / unresponsive servers**.

@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Distributed Systems and Messaging"
 tags: [hld, system-design, topic-29]
 ---
 
-# Kafka Architecture & Delivery Semantics — Complete SDE2 Interview Guide
+# Kafka Architecture & Delivery Semantics — Complete  Interview Guide
 
-In distributed data systems, knowing Kafka's internal replication mechanics (`ISR`, `acks=all`, `min.insync.replicas`) and **Delivery Semantics** (**At-Most-Once**, **At-Least-Once**, **Idempotent Producer / EOS**) separates surface-level familiarity from SDE2 mastery.
+In distributed data systems, knowing Kafka's internal replication mechanics (`ISR`, `acks=all`, `min.insync.replicas`) and **Delivery Semantics** (**At-Most-Once**, **At-Least-Once**, **Idempotent Producer / EOS**) separates surface-level familiarity from  mastery.
 
 You should be able to explain:
 - **Leaders, Followers, In-Sync Replicas (`ISR`)**, and **High Watermark** vs. **Log End Offset**
@@ -43,7 +43,7 @@ With min.insync.replicas = 2:
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why do we disable `enable.auto.commit=true` in production Kafka consumers?**
 Auto-commit periodically commits offsets in the background on a timer (e.g., every 5 seconds) *regardless* of whether your application has finished processing the polled batch! If a consumer thread crashes 1 second after auto-commit fires on an uncompleted batch, those messages are skipped and **lost**. Commit offsets manually *after* durable processing succeeds.
@@ -129,7 +129,7 @@ A **message broker** is middleware that routes, stores, and delivers messages be
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Idempotent Producer, ISR Quorum Writer & Transactional Consumer — SDE2 LLD Implementation
+# C++ Idempotent Producer, ISR Quorum Writer & Transactional Consumer —  LLD Implementation
 
 We'll implement a clean **Kafka-Style Partition Replica & Delivery Semantics Simulator** in C++17 demonstrating:
 1. **Idempotent Producer Deduplication** via `(producerId, sequenceNumber)` tracking per partition so retried batches after lost ACKs are never duplicated in the log
@@ -265,7 +265,7 @@ g++ -std=c++17 kafka_semantics_sim.cpp -o kafka_semantics_sim
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Sequence Deduplication (`seqNo == it->second`):** Returns success without appending a second record when a producer retries after a dropped network ACK.
 - **Transactional Visibility (`readCommittedOnly`):** Aborted transaction records stay in the raw log for audit/compaction but are never exposed to `read_committed` consumers.

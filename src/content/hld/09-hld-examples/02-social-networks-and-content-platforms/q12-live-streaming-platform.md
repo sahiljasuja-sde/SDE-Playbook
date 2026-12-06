@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q12]
 ---
 
-# Q12: Design a Live-Streaming Platform (Twitch) — Comprehensive SDE2 HLD Interview Guide
+# Q12: Design a Live-Streaming Platform (Twitch) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A live-streaming platform ingests continuous real-time video/audio streams from broadcasters (via RTMP/SRT/WebRTC), transcodes/packages them into low-latency segments or real-time tracks, distributes them globally via CDNs/edge relays, and powers high-concurrency live chat and viewer telemetry for popular streams.

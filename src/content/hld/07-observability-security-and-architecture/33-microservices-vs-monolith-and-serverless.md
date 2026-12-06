@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Observability, Security, and Architecture"
 tags: [hld, system-design, topic-33]
 ---
 
-# Microservices vs. Monolith & Serverless — Complete SDE2 Interview Guide
+# Microservices vs. Monolith & Serverless — Complete  Interview Guide
 
-A common trap in system design interviews is treating **Microservices** as the default answer for every problem. At SDE2 level, you must compare **Modular Monolith**, **Microservices**, and **Serverless (FaaS)** across team topology, operational complexity, latency, cold starts, and data boundaries.
+A common trap in system design interviews is treating **Microservices** as the default answer for every problem. At  level, you must compare **Modular Monolith**, **Microservices**, and **Serverless (FaaS)** across team topology, operational complexity, latency, cold starts, and data boundaries.
 
 You should be able to explain:
 - **Modular Monolith** vs. **Microservices** vs. **Serverless (AWS Lambda / Cloud Run)**
@@ -28,7 +28,7 @@ You should be able to explain:
 
 ---
 
-## 2. SDE2 Interview Follow-Up Questions & Answers
+## 2.  Interview Follow-Up Questions & Answers
 
 **Q1. What is a "Distributed Monolith," and how do microservices teams accidentally build one?**
 When teams split a codebase into 20 microservices over the network, **but** all 20 services read/write the **same shared relational database**, deploy in lockstep, or make synchronous 8-hop RPC chains for every request—getting *all* the network latency and failure modes of distributed systems with *none* of the independent deployment/data isolation benefits. Enforce **Database-per-Service** and clear domain ownership.
@@ -36,7 +36,7 @@ When teams split a codebase into 20 microservices over the network, **but** all 
 **Q2. What causes a Serverless "Cold Start," and how do you mitigate it?**
 When a function hasn't handled a request recently, the platform provisions a fresh execution environment—downloading code/container image, initializing runtime (JVM/Python/Node/C++), and running top-level initialization code—adding tens of milliseconds to several seconds on the first request. Mitigate using **provisioned concurrency** for latency-sensitive paths, keeping initialization lean, or using compiled/lightweight runtimes.
 
-**Q3. Why is starting with a well-structured Modular Monolith often praised at SDE2/Staff level?**
+**Q3. Why is starting with a well-structured Modular Monolith often praised at /Staff level?**
 Well-defined module boundaries with clean internal interfaces allow you to defer network boundaries until real scaling, team-ownership, or fault-isolation needs justify extracting a service—avoiding premature operational complexity while keeping future extraction straightforward.
 
 ---
@@ -349,7 +349,7 @@ In **Peer-to-Peer (P2P) Architecture**, participating nodes (**peers**) act as *
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Module Boundary Adapter & Serverless Warm-Pool Invoker — SDE2 LLD Implementation
+# C++ Module Boundary Adapter & Serverless Warm-Pool Invoker —  LLD Implementation
 
 We'll implement a clean **Domain Module Boundary & Warm/Cold Serverless Invoker** in C++17 demonstrating:
 1. **Strict Module Interface Boundary (`IInventoryModule`)** decoupling callers from internal data structures so a module can run in-process (Monolith) or behind an RPC adapter (Microservice) behind the same interface
@@ -503,7 +503,7 @@ g++ -std=c++17 module_boundary_serverless_pool.cpp -o module_boundary_serverless
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Interface-First Module Boundary (`IInventoryModule`):** Keeps business callers independent of whether `reserveStock()` runs in-process or over RPC later.
 - **Idle Eviction + Cold Start Modeling:** Shows why sporadic event-driven traffic incurs cold starts after idle periods while steady traffic reuses warm workers.

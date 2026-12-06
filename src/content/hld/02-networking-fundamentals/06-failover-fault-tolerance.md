@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Networking Fundamentals"
 tags: [hld, system-design, topic-06]
 ---
 
-# Failover & Fault Tolerance — Complete SDE2 Interview Guide
+# Failover & Fault Tolerance — Complete  Interview Guide
 
-In distributed systems, hardware failures, network timeouts, and transient downstream slowdowns are continuous background noise rather than rare exceptions. At SDE2 level, you must explain how systems detect failures automatically, execute clean failovers without split-brain, and shield callers from cascading collapse using retries with jitter, idempotency keys, circuit breakers, and dead-letter queues.
+In distributed systems, hardware failures, network timeouts, and transient downstream slowdowns are continuous background noise rather than rare exceptions. At  level, you must explain how systems detect failures automatically, execute clean failovers without split-brain, and shield callers from cascading collapse using retries with jitter, idempotency keys, circuit breakers, and dead-letter queues.
 
 You should be able to explain:
 - Failover vs. Fault Tolerance (reactive recovery vs. continuous uninterrupted operation)
@@ -89,7 +89,7 @@ A **Circuit Breaker** wraps remote calls to fail fast when a downstream dependen
 
 ---
 
-## 5. SDE2 Interview Follow-Up Questions & Answers
+## 5.  Interview Follow-Up Questions & Answers
 
 **Q1. What is the difference between a Health Check and a Circuit Breaker?**
 A health check is proactive external probing (e.g., load balancer polling `GET /health` every 5s) to decide whether to route traffic to a backend. A circuit breaker is passive client-side protection around live production calls that trips immediately when real traffic experiences high error rates or timeouts.
@@ -491,7 +491,7 @@ AspectWith Circuit BreakerWithout Circuit BreakerUpstream StabilityFails fast in
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Circuit Breaker, Exponential Backoff with Full Jitter & Idempotency Store — SDE2 LLD Implementation
+# C++ Circuit Breaker, Exponential Backoff with Full Jitter & Idempotency Store —  LLD Implementation
 
 We'll implement a thread-safe **Resilient RPC Executor** in C++17 combining three production fault-tolerance primitives:
 1. **Circuit Breaker** (`CLOSED`, `OPEN`, `HALF_OPEN`) with failure threshold, cooldown window, and half-open probe limit
@@ -749,7 +749,7 @@ g++ -std=c++17 -pthread fault_tolerant_executor.cpp -o fault_tolerant_executor
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Safe Idempotency Lifecycle (`beginOperation` / `completeOperation` / `abortOperation`):** Distinguishes `IN_PROGRESS` from `COMPLETED` so concurrent duplicate retries cannot run side effects simultaneously, while failed attempts roll back via `abortOperation` so subsequent retries can succeed.
 - **Bounded Half-Open Probing (`halfOpenInFlight < halfOpenMaxProbes`):** Prevents a newly half-open circuit breaker from flooding a fragile recovering downstream service with thousands of simultaneous test probes.

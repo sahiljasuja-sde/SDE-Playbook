@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Core System Design Concepts"
 tags: [hld, system-design, topic-04]
 ---
 
-# Consistent Hashing — Complete SDE2 Interview Guide
+# Consistent Hashing — Complete  Interview Guide
 
-Consistent hashing is one of the most frequently tested distributed systems primitives in SDE2 interviews—appearing in distributed caches (Memcached/Redis), partitioned databases (DynamoDB/Cassandra), load balancers, and sharded storage engines.
+Consistent hashing is one of the most frequently tested distributed systems primitives in  interviews—appearing in distributed caches (Memcached/Redis), partitioned databases (DynamoDB/Cassandra), load balancers, and sharded storage engines.
 
 You should be able to explain:
 - Why naive modular hashing (`hash(key) % N`) causes catastrophic cache-miss / migration storms on resize
@@ -87,7 +87,7 @@ In storage systems like Cassandra or DynamoDB, each key is replicated across $R$
 
 ---
 
-## 5. SDE2 Interview Follow-Up Questions & Answers
+## 5.  Interview Follow-Up Questions & Answers
 
 **Q1. What data structure do you use to implement a consistent hash ring in C++?**
 A sorted balanced binary search tree (`std::map<uint64_t, string> ring`) mapping ring positions to physical node IDs. Lookup uses `ring.lower_bound(keyHash)`, wrapping to `ring.begin()` if `lower_bound` returns `ring.end()`. Lookup complexity is **$O(\log(N \cdot V))$**.
@@ -129,7 +129,7 @@ Rendezvous hashing computes `score = hash(key, server_i)` for all $N$ servers an
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Consistent Hash Ring with Virtual Nodes & Replication — SDE2 LLD Implementation
+# C++ Consistent Hash Ring with Virtual Nodes & Replication —  LLD Implementation
 
 We'll implement a thread-safe **Consistent Hash Ring** in C++17 supporting:
 1. Deterministic 64-bit FNV-1a hashing (cross-process consistent)
@@ -334,7 +334,7 @@ g++ -std=c++17 -pthread consistent_hash_ring.cpp -o consistent_hash_ring
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Reader-Writer Concurrency (`std::shared_mutex`):** Routing lookups (`getNode`, `getReplicaNodes`) acquire a `shared_lock` so hundreds of request threads read the ring concurrently without blocking each other; rare topology changes (`addNode`, `removeNode`) acquire an exclusive `unique_lock`.
 - **Distinct Physical Replicas (`seenPhysical`):** Because a physical server has 150 vnodes scattered around the ring, two adjacent ring entries may belong to the same physical machine. `getReplicaNodes()` skips duplicate physical IDs to guarantee true fault-tolerant replication across separate servers.

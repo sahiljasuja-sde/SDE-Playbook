@@ -5,7 +5,7 @@ subsection: "HLD Examples - Core Services and Storage"
 tags: [hld, system-design, example, q03]
 ---
 
-# Q3: Design a Distributed Key-Value Store — Comprehensive SDE2 HLD Interview Guide
+# Q3: Design a Distributed Key-Value Store — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed key-value store provides `get(key)` and `put(key, value)` (and often `delete(key)` / batch or range ops) across hundreds or thousands of commodity machines with petabyte-scale capacity, high availability, fault tolerance, and tunable consistency.

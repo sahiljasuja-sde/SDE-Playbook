@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q10]
 ---
 
-# Q10: Design a Chat and Messaging Application (WhatsApp / Slack) — Comprehensive SDE2 HLD Interview Guide
+# Q10: Design a Chat and Messaging Application (WhatsApp / Slack) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A real-time chat and messaging application supports 1-on-1 direct messages and group conversations (up to ~500 members) with low-latency delivery (`< 100 ms`), presence/read/delivery receipts, multi-device sync, and durable offline message queueing for `50M` concurrent connected users.

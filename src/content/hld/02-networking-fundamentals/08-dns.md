@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Networking Fundamentals"
 tags: [hld, system-design, topic-08]
 ---
 
-# Domain Name System (DNS) — Complete SDE2 Interview Guide
+# Domain Name System (DNS) — Complete  Interview Guide
 
-DNS is the entry point for almost every user request on the internet—and a frequent source of production outages, stale failover delays, and global traffic-routing tradeoffs in SDE2 interviews.
+DNS is the entry point for almost every user request on the internet—and a frequent source of production outages, stale failover delays, and global traffic-routing tradeoffs in  interviews.
 
 You should be able to explain:
 - End-to-end hierarchical DNS resolution (`Browser/OS Cache -> Recursive Resolver -> Root -> TLD -> Authoritative`)
@@ -59,7 +59,7 @@ Caches answer for 60s & returns 203.0.113.10 to Client
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why can't you put a `CNAME` record on a zone apex (root domain like `example.com`)?**
 Per DNS RFC rules, if a domain name has a `CNAME` record, it cannot coexist with any other record types (`NS`, `SOA`, `MX`) at that exact same name. Because the root domain (`example.com`) *must* have `SOA` and `NS` records, `CNAME` is forbidden at the apex. Cloud DNS providers solve this with proprietary `ALIAS` / `ANAME` records that dynamically flatten the target's `A` record.
@@ -99,7 +99,7 @@ Standard DNS queries and responses fit inside a single UDP packet (<512 bytes, o
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Hierarchical DNS Resolver with TTL Cache & CNAME Chaining — SDE2 LLD Implementation
+# C++ Hierarchical DNS Resolver with TTL Cache & CNAME Chaining —  LLD Implementation
 
 We'll implement an in-memory **Recursive & Authoritative DNS Resolver** in C++17 supporting:
 1. Authoritative zone records (`A`, `CNAME`, `NS`) with per-record **TTL (Time-To-Live)**
@@ -304,7 +304,7 @@ g++ -std=c++17 -pthread dns_resolver.cpp -o dns_resolver
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Minimum TTL Across CNAME Chains (`minChainTtl`):** When `www.shop.com` (`TTL=120s`) aliases `prod-lb.shop.com` (`TTL=60s`), the cached mapping uses `min(120, 60) = 60s` so an IP change at the target record is never held stale past its own TTL.
 - **Cycle & Depth Protection (`visited` + `MAX_CNAME_DEPTH`):** Prevents misconfigured circular `CNAME` records (`A -> B -> A`) from hanging the resolver thread in an infinite loop.

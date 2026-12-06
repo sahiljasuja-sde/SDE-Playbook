@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q29]
 ---
 
-# Q29: Design a Distributed SQL Database (Spanner-like) — Comprehensive SDE2 HLD Interview Guide
+# Q29: Design a Distributed SQL Database (Spanner-like) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed SQL database provides **ACID transactions, relational SQL querying, horizontal range/hash partitioning, cross-region replication via consensus groups (Raft/Paxos), and serializability / external consistency** across a distributed cluster—combining relational ergonomics with distributed scale and fault tolerance[cite: 21, 27].

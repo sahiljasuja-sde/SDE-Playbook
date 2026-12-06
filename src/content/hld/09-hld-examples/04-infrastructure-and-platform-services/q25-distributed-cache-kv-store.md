@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q25]
 ---
 
-# Q25: Design a Distributed Cache / Key-Value Store (Redis / DynamoDB) — Comprehensive SDE2 HLD Interview Guide
+# Q25: Design a Distributed Cache / Key-Value Store (Redis / DynamoDB) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed cache / key-value store provides low-latency (`sub-millisecond` to `few ms`) `get(key)`, `put(key, value)`, and `delete(key)` operations horizontally across many nodes—handling node failures, rebalancing when nodes join/leave, hot keys, and durability/eviction trade-offs.

@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q22]
 ---
 
-# Q22: Design an API Gateway — Comprehensive SDE2 HLD Interview Guide
+# Q22: Design an API Gateway — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 An API Gateway sits as a unified front-door entry point between external/internal clients and backend microservices, handling TLS/SSL termination, authentication/authorization, dynamic routing & protocol translation (e.g., REST/HTTP to gRPC), rate limiting, observability/logging, and resilience patterns (timeouts, retries, circuit breakers).

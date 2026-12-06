@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Observability, Security, and Architecture"
 tags: [hld, system-design, topic-31]
 ---
 
-# Monitoring, Logging & Distributed Tracing — Complete SDE2 Interview Guide
+# Monitoring, Logging & Distributed Tracing — Complete  Interview Guide
 
 In distributed microservices, a single user request can hop across 10+ services, caches, message queues, and databases. When p99 latency spikes or orders fail intermittently, **Observability**—built on **Metrics**, **Structured Logs**, and **Distributed Tracing**—lets you pinpoint the exact bottleneck or failing hop rapidly.
 
@@ -49,7 +49,7 @@ Why is **average latency** misleading? If 99 requests take **10 ms** and 1 reque
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why is averaging percentiles across multiple server instances mathematically wrong, and how do Prometheus/OpenTelemetry histograms solve it?**
 You cannot average `p99` from Instance A (12 ms) and `p99` from Instance B (80 ms) to get cluster `p99` because percentiles are non-linear order statistics. **Histograms** count observations into fixed upper-bound buckets (`le="10"`, `le="50"`, `le="200"`, `le="+Inf"`). Buckets *are* additive across all instances (`sum by (le) (rate(http_duration_bucket[5m]))`), allowing accurate cluster-wide quantile estimation.
@@ -136,7 +136,7 @@ In a distributed architecture where a single user request fans out across an API
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Histogram Percentile Estimator, Structured Logger & Trace Span Collector — SDE2 LLD Implementation
+# C++ Histogram Percentile Estimator, Structured Logger & Trace Span Collector —  LLD Implementation
 
 We'll implement a thread-safe **Observability Toolkit** in C++17 demonstrating:
 1. **Cumulative Bucket Histogram** with **linear bucket quantile estimation (`p50`, `p95`, `p99`)** and RED counters (`totalRequests`, `errorCount`)
@@ -334,7 +334,7 @@ g++ -std=c++17 -pthread observability_engine.cpp -o observability_engine
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Bucketed Quantile Approximation (`LatencyHistogram::quantile`):** Mirrors Prometheus histogram quantile calculation using cumulative bucket counts so metrics remain compact and additive across nodes.
 - **Automatic PII/Secret Redaction in Structured Logs:** Redacts sensitive fields (`token`, `password`, `secret`, `card_number`) before emitting log lines so credentials never leak into centralized log storage.

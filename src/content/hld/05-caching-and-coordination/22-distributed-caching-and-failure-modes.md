@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Caching, Coordination, and Consensus"
 tags: [hld, system-design, topic-22]
 ---
 
-# Distributed Caching & Cache Failure Modes — Complete SDE2 Interview Guide
+# Distributed Caching & Cache Failure Modes — Complete  Interview Guide
 
-Scaling a cache from a single Redis box to a distributed cluster introduces topology choices (replicated vs. sharded Redis Cluster) and three classic production failure modes—**Cache Stampede (Thundering Herd)**, **Cache Penetration**, and **Cache Avalanche**—that every SDE2 candidate must diagnose and solve cleanly.
+Scaling a cache from a single Redis box to a distributed cluster introduces topology choices (replicated vs. sharded Redis Cluster) and three classic production failure modes—**Cache Stampede (Thundering Herd)**, **Cache Penetration**, and **Cache Avalanche**—that every  candidate must diagnose and solve cleanly.
 
 You should be able to explain:
 - **Distributed Cache Topologies:** Dedicated Cache Cluster (Redis Cluster / Memcached) vs. Co-located Cache, and Client-Side vs. Proxy-Side sharding
@@ -49,7 +49,7 @@ When 500 concurrent requests miss on `product:999` on an application node:
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. What is Probabilistic Early Expiration (PER / XFetch), and why doesn't it need distributed locks?**
 Each cached entry stores both its value and the time $\Delta$ it took to compute it. As a key approaches its expiration `expiry`, a read request probabilistically triggers a background refresh early when:
@@ -142,7 +142,7 @@ A **distributed cache** pools RAM across multiple nodes so cached data scales ho
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Singleflight Request Coalescer & Penetration-Shielded Cache — SDE2 LLD Implementation
+# C++ Singleflight Request Coalescer & Penetration-Shielded Cache —  LLD Implementation
 
 We'll implement a thread-safe **Penetration- & Stampede-Protected Cache Client** in C++17 combining:
 1. **Singleflight Coalescer (`shared_future`):** Ensures that if 50 concurrent threads miss on the same hot key simultaneously, only **1 thread** queries the database while the other 49 await its `std::shared_future`
@@ -332,7 +332,7 @@ g++ -std=c++17 -pthread singleflight_protected_cache.cpp -o singleflight_protect
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Exception-Safe Singleflight (`try / catch` + `prom.set_exception`):** If the leader's DB query throws an exception, `inFlight.erase(key)` still runs and `prom.set_exception` unblocks all waiting follower threads instead of leaving them deadlocked on `fut.get()`.
 - **Negative Sentinel Caching (`isNullSentinel = true`):** Turns 5 consecutive lookups for `"nonexistent:777"` into 1 DB check + 4 fast cache hits.

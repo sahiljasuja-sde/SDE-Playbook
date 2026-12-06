@@ -5,7 +5,7 @@ subsection: "HLD Concepts - API Design and Communication"
 tags: [hld, system-design, topic-11]
 ---
 
-# APIs & API Gateway — Complete SDE2 Interview Guide
+# APIs & API Gateway — Complete  Interview Guide
 
 In microservices architectures, APIs define the formal contracts between clients and backend services, while an **API Gateway** sits at the edge to centralize cross-cutting concerns—authentication, authorization, rate limiting, routing, TLS termination, request/response transformation, and observability—so individual backend services don't reimplement them inconsistently.
 
@@ -62,7 +62,7 @@ Without an API Gateway, mobile and web clients must know the exact addresses, au
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Can an API Gateway become a Single Point of Failure or a latency/throughput bottleneck?**
 Yes, if deployed as a single instance or if it performs heavy synchronous aggregation/auth lookups on every request. Mitigate by running stateless gateway instances horizontally across multiple AZs/regions, caching JWT public keys and rate-limit decisions locally/in Redis, and keeping gateway filters lightweight.
@@ -212,7 +212,7 @@ An **API Gateway** is a centralized ingress entry point that sits between extern
 
 <!-- HLD_CODE_TAB -->
 
-# C++ API Gateway Pipeline (Auth, Routing, Cursor Pagination & Error Envelope) — SDE2 LLD Implementation
+# C++ API Gateway Pipeline (Auth, Routing, Cursor Pagination & Error Envelope) —  LLD Implementation
 
 We'll implement a thread-safe **API Gateway Request Pipeline** in C++17 demonstrating:
 1. **Ordered Middleware / Filter Chain** (`AuthFilter` -> `RoutingFilter` -> `UpstreamHandler` -> `ErrorEnvelopeFormatter`)
@@ -412,7 +412,7 @@ g++ -std=c++17 -pthread api_gateway_pipeline.cpp -o api_gateway_pipeline
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Cursor Pagination Without Drift (`beforeIdCursor`):** Querying `id < upperBound` avoids `OFFSET` scans and stays consistent even if new items (`id = 6, 7`) are appended concurrently.
 - **Fail-Fast AuthN Before Upstream Handler:** Unauthenticated requests are rejected with `401` and a `requestId` before ever invoking backend route logic.

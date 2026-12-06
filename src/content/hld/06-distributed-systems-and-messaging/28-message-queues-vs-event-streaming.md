@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Distributed Systems and Messaging"
 tags: [hld, system-design, topic-28]
 ---
 
-# Message Queues vs. Event Streaming — Complete SDE2 Interview Guide
+# Message Queues vs. Event Streaming — Complete  Interview Guide
 
-Asynchronous messaging decouples producers from consumers, absorbs traffic spikes, and enables background processing. At SDE2 level, you must clearly distinguish **Traditional Message Queues** (task/job brokers like RabbitMQ/SQS) from **Distributed Event Streaming Logs** (append-only partitioned logs like Apache Kafka/Redpanda).
+Asynchronous messaging decouples producers from consumers, absorbs traffic spikes, and enables background processing. At  level, you must clearly distinguish **Traditional Message Queues** (task/job brokers like RabbitMQ/SQS) from **Distributed Event Streaming Logs** (append-only partitioned logs like Apache Kafka/Redpanda).
 
 You should be able to explain:
 - **Competing Consumers / Work Queue** model vs. **Append-Only Partitioned Log** model
@@ -39,7 +39,7 @@ Partitioned Event Log (Kafka):
 
 ---
 
-## 2. SDE2 Interview Follow-Up Questions & Answers
+## 2.  Interview Follow-Up Questions & Answers
 
 **Q1. In Kafka, how do you get parallel consumers while preserving ordering for a specific entity (e.g., all events for `order_id = 42`)?**
 Partition the topic by `order_id` (`partition = hash(order_id) % numPartitions`). All events for `order_id = 42` land on the *same* partition in append order, and within a **Consumer Group**, Kafka assigns each partition to **at most one consumer instance** at a time—guaranteeing strict per-order processing order while scaling parallelism across `numPartitions` consumers.
@@ -259,7 +259,7 @@ A **message queue** is a durable (or in-memory) buffer that decouples **producer
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Partitioned Event Log with Consumer Groups, Offset Tracking & Replay — SDE2 LLD Implementation
+# C++ Partitioned Event Log with Consumer Groups, Offset Tracking & Replay —  LLD Implementation
 
 We'll implement an in-memory **Partitioned Event Log Broker** in C++17 demonstrating:
 1. **Key-Routed Partitions** (`hash(partitionKey) % numPartitions`) preserving per-key event ordering
@@ -402,7 +402,7 @@ g++ -std=c++17 -pthread partitioned_event_log.cpp -o partitioned_event_log
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Deterministic Partition Routing (`hashKey(partitionKey) % partitions.size()`):** Ensures all lifecycle events for `"order:42"` append to the exact same partition in chronological offset order.
 - **Independent Group Offsets & Replay (`seekOffset`):** Unlike a destructive work queue, rewinding `"billing"` to offset `0` replays historical events without affecting any other consumer group.

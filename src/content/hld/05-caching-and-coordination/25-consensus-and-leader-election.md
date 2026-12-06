@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Caching, Coordination, and Consensus"
 tags: [hld, system-design, topic-25]
 ---
 
-# Consensus & Leader Election — Complete SDE2 Interview Guide
+# Consensus & Leader Election — Complete  Interview Guide
 
 Distributed consensus allows a cluster of unreliable nodes to agree on a single sequence of state transitions—underpinning metadata stores (**etcd**, **ZooKeeper**, **Consul**), strongly consistent databases (**CockroachDB**, **TiKV**, **Spanner**), and automated leader election.
 
@@ -56,7 +56,7 @@ Because any two majorities of size $\lfloor N/2 \rfloor + 1$ overlap by at least
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why does Raft use randomized election timeouts (e.g., 150–300 ms)?**
 If all followers timed out at the exact same millisecond after a leader crash, they would all become candidates simultaneously and vote for themselves—causing repeated **split votes**. Randomizing election timeouts ensures one follower wakes up first, collects a majority of votes, and suppresses other candidates with heartbeats.
@@ -148,7 +148,7 @@ A **consensus algorithm** enables a group of distributed nodes to **agree on a s
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Raft Consensus Simulator (Leader Election, Quorum Voting & Log Replication) — SDE2 LLD Implementation
+# C++ Raft Consensus Simulator (Leader Election, Quorum Voting & Log Replication) —  LLD Implementation
 
 We'll implement a self-contained **Raft Consensus Cluster Simulator** in C++17 demonstrating:
 1. **Term-Based Leader Election (`RequestVote`)** enforcing majority quorum ($\lfloor N/2 \rfloor + 1$) and **Log Up-To-Date Safety Checks**
@@ -394,7 +394,7 @@ g++ -std=c++17 raft_consensus_sim.cpp -o raft_consensus_sim
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Split-Brain Prevention in Action:** Even though old Leader `Node 0` still thinks it is leader right after the network partition, `clientAppendCommand(0, ...)` only receives 2 ACKs (< quorum of 3) and refuses to commit—while `Node 3` in the majority partition `{2, 3, 4}` elects a new leader at `term=2` and commits `"SET balance=750"`.
 - **Log Completeness Guard (`logOk` in `handleRequestVote`):** Ensures a node in `{0, 1}` that missed `"SET balance=750"` could never win a future election over `{2, 3, 4}` once the partition heals.

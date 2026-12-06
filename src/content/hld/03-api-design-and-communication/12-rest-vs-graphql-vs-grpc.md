@@ -5,9 +5,9 @@ subsection: "HLD Concepts - API Design and Communication"
 tags: [hld, system-design, topic-12]
 ---
 
-# REST vs. GraphQL vs. RPC (gRPC) — Complete SDE2 Interview Guide
+# REST vs. GraphQL vs. RPC (gRPC) — Complete  Interview Guide
 
-Choosing between **REST**, **GraphQL**, and **gRPC** is a classic SDE2 architecture question. Each paradigm optimizes for different client needs, payload shapes, network transport characteristics, and internal vs. external trust boundaries.
+Choosing between **REST**, **GraphQL**, and **gRPC** is a classic  architecture question. Each paradigm optimizes for different client needs, payload shapes, network transport characteristics, and internal vs. external trust boundaries.
 
 You should be able to explain:
 - Resource-oriented REST over HTTP/JSON vs. query-driven GraphQL vs. contract-first binary RPC (gRPC over HTTP/2 + Protobuf)
@@ -66,7 +66,7 @@ Mobile / Web Client
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why is gRPC popular for internal microservice-to-microservice communication, while REST or GraphQL is often used for external clients?**
 Internal microservices run in controlled environments where **Protocol Buffers** deliver smaller wire payloads and faster CPU serialization/deserialization than JSON, **HTTP/2** multiplexes concurrent streams over fewer TCP connections, `.proto` schemas generate strongly typed client/server stubs in C++/Go/Java, and HTTP/2 supports **server, client, and bidirectional streaming**. External browsers and third-party partners prefer REST/GraphQL for human readability, standard tooling, and native browser ergonomics.
@@ -207,7 +207,7 @@ DimensionRESTGraphQLData FetchingFixed resource payloads; may over- or under-fet
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Query Field Resolver with DataLoader Batching & RPC Dispatcher — SDE2 LLD Implementation
+# C++ Query Field Resolver with DataLoader Batching & RPC Dispatcher —  LLD Implementation
 
 We'll implement a clean **Batched Field Resolver (DataLoader) & Typed RPC Dispatcher** in C++17 demonstrating:
 1. **DataLoader Batching & Per-Request Deduplication** (coalescing multiple `loadUser(userId)` calls within a batch into a single `batchLoadUsers(ids)` lookup—eliminating the N+1 query pattern)
@@ -379,7 +379,7 @@ g++ -std=c++17 dataloader_rpc_resolver.cpp -o dataloader_rpc_resolver
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Deduplication + Batching (`seenInBatch`):** Even across 4 orders (`u1, u1, u2, u1`), `UserDataLoader` deduplicates to 2 unique IDs (`u1, u2`) and issues **1 batch query** instead of 4 separate queries—and omits `internalNotes` because only `{"name", "tier"}` was requested.
 Topic 13: WebSockets, Long Polling & Real-Time Push

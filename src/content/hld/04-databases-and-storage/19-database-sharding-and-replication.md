@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Databases and Storage"
 tags: [hld, system-design, topic-19]
 ---
 
-# Database Sharding & Replication — Complete SDE2 Interview Guide
+# Database Sharding & Replication — Complete  Interview Guide
 
 When a single database server can no longer store the entire dataset or sustain write throughput, you combine **Replication** (multiple copies of the same data for high availability and read scale) with **Sharding** (splitting data across multiple independent machines for horizontal write and storage scale).
 
@@ -62,7 +62,7 @@ If a mega-merchant or celebrity user generates $100\times$ normal traffic on a s
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. How do you perform zero-downtime resharding when moving from 4 shards to 8 shards?**
 Use **Dual-Write + Background Backfill + Shadow Read Verification**:
@@ -218,7 +218,7 @@ A good shard key should have:
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Sharded Database Router, Snowflake ID Generator & Hot-Key Salting — SDE2 LLD Implementation
+# C++ Sharded Database Router, Snowflake ID Generator & Hot-Key Salting —  LLD Implementation
 
 We'll implement a thread-safe **Sharded Database Coordinator** in C++17 demonstrating:
 1. **64-Bit Twitter Snowflake Distributed ID Generator** (`[41-bit timestamp][10-bit nodeId][12-bit sequence]`) with clock-rollback protection
@@ -417,7 +417,7 @@ g++ -std=c++17 -pthread sharded_db_snowflake.cpp -o sharded_db_snowflake
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Bit-Packed Snowflake ID (`(elapsed << 22) | (nodeId << 12) | sequence`):** Produces globally unique, time-sortable 64-bit keys at up to 4,096 IDs/ms per worker node with zero central database round-trips.
 - **Hot-Key Salting + Scatter-Gather:** Distributes a single high-traffic tenant across multiple shards so one node never melts down under skewed write volume.

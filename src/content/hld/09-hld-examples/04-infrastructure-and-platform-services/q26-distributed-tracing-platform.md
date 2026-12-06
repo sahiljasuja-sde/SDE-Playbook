@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q26]
 ---
 
-# Q26: Design a Distributed Tracing Platform (Jaeger / Zipkin) — Comprehensive SDE2 HLD Interview Guide
+# Q26: Design a Distributed Tracing Platform (Jaeger / Zipkin) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed tracing platform tracks end-to-end requests as they traverse microservices, queues, and databases by correlating **spans** (timed units of work with `trace_id`, `span_id`, `parent_span_id`, start/duration, tags/logs) into **traces**, supporting **head/tail sampling**, **low-overhead instrumentation**, **high-volume ingestion**, and **latency/dependency queries**.

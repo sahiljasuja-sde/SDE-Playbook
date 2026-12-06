@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q08]
 ---
 
-# Q8: Design a News Feed Ranking & Aggregation System — Comprehensive SDE2 HLD Interview Guide
+# Q8: Design a News Feed Ranking & Aggregation System — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 An algorithmic news feed ranking and aggregation system selects, scores, orders, and paginates the **top ~100 relevant posts** out of thousands of candidate items (from followed creators, groups, topics, and recommendations) within a strict **`< 200 ms` end-to-end latency budget**.

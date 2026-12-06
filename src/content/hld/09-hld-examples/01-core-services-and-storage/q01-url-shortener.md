@@ -5,7 +5,7 @@ subsection: "HLD Examples - Core Services and Storage"
 tags: [hld, system-design, example, q01]
 ---
 
-# Q1: Design a URL Shortener (TinyURL) — Comprehensive SDE2 HLD Interview Guide
+# Q1: Design a URL Shortener (TinyURL) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A URL shortener takes a long URL (often with query parameters, UTM tags, or deep paths) and generates a compact, globally unique short alias (typically a 7-character Base62 string like `https://sho.rt/aB9xK2p`). When a client requests the short URL, the service resolves it and redirects the client to the target destination with ultra-low latency (`< 50 ms`).

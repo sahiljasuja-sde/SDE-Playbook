@@ -5,7 +5,7 @@ subsection: "HLD Concepts - API Design and Communication"
 tags: [hld, system-design, topic-14]
 ---
 
-# Webhooks & Idempotency — Complete SDE2 Interview Guide
+# Webhooks & Idempotency — Complete  Interview Guide
 
 In event-driven distributed architectures, services notify external or internal consumers asynchronously via **Webhooks**, while network retries make **Idempotency** essential so duplicated deliveries never cause double charges, duplicate orders, or corrupt state.
 
@@ -56,7 +56,7 @@ Distributed networks and queues commonly deliver events/requests **at least once
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why should a webhook receiver acknowledge (`200 OK`) quickly and process heavy work asynchronously?**
 Webhook senders enforce strict HTTP timeouts (often 3–10 seconds). If your webhook handler synchronously calls slow external APIs or runs heavy analytics before returning `200 OK`, the sender times out and retries the webhook—causing duplicate deliveries and worker pileups. Validate signature + enqueue event into a local durable queue/DB, return `200 OK` immediately, and process asynchronously.
@@ -284,7 +284,7 @@ AspectEnforcing Idempotency KeysSkipping Idempotency KeysCorrectness Under Retri
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Webhook Retry Dispatcher, HMAC Verifier & Idempotent Event Consumer — SDE2 LLD Implementation
+# C++ Webhook Retry Dispatcher, HMAC Verifier & Idempotent Event Consumer —  LLD Implementation
 
 We'll implement a thread-safe **Webhook Dispatcher & Idempotent Consumer** in C++17 demonstrating:
 1. **Deterministic HMAC-like Digest Signature & Constant-Time Verification** + timestamp freshness check
@@ -507,7 +507,7 @@ g++ -std=c++17 -pthread webhook_idempotency.cpp -o webhook_idempotency
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Idempotent Side-Effect Guard (`processedByEventId`):** Even when the exact same signed `evt-1` event is delivered twice, business side effects run once (`sideEffectsApplied == 1`).
 - **Exponential Backoff + DLQ Promotion:** Prevents bad or unreachable endpoints from looping forever inside the main retry queue.

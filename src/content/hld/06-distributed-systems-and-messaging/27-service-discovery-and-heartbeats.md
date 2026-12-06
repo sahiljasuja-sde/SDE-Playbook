@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Distributed Systems and Messaging"
 tags: [hld, system-design, topic-27]
 ---
 
-# Service Discovery & Heartbeats — Complete SDE2 Interview Guide
+# Service Discovery & Heartbeats — Complete  Interview Guide
 
 In dynamic cloud environments where containers scale up/down continuously and IPs change every few minutes, services cannot rely on hardcoded IP addresses or static DNS files. **Service Discovery** dynamically maps logical service names to healthy network endpoints, while **Heartbeats & Health Checks** detect dead or unhealthy instances.
 
@@ -46,7 +46,7 @@ Server-Side Discovery:
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. What is the difference between a Liveness check and a Readiness check?**
 - **Liveness (`/healthz`):** Is the process alive and not deadlocked? If liveness fails repeatedly, the orchestrator (e.g., Kubernetes) **restarts** the container.
@@ -240,7 +240,7 @@ A **gossip (epidemic) protocol** disseminates **cluster membership, liveness/hea
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Service Registry with TTL Heartbeats, Hysteresis Health Checks & Load Balancer — SDE2 LLD Implementation
+# C++ Service Registry with TTL Heartbeats, Hysteresis Health Checks & Load Balancer —  LLD Implementation
 
 We'll implement a thread-safe **Service Registry & Health-Aware Endpoint Selector** in C++17 demonstrating:
 1. **Service Instance Registration & TTL Heartbeat Expiration** (`registerInstance`, `heartbeat`, `evictExpired(nowMs)`)
@@ -413,7 +413,7 @@ g++ -std=c++17 -pthread service_registry.cpp -o service_registry
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Hysteresis Health Counters:** Requiring 2 consecutive probe failures before marking `UNHEALTHY` prevents a single transient network blip from dropping an instance mid-request.
 - **Combined Lease TTL + Health Status:** An instance must *both* have an unexpired heartbeat lease *and* be `HEALTHY` to be selected by `resolveEndpoint()`.

@@ -5,7 +5,7 @@ subsection: "HLD Examples - Global Systems and Resilience"
 tags: [hld, system-design, example, q37]
 ---
 
-# Q37: Design a Cloud Object Storage Service (AWS S3) — Comprehensive SDE2 HLD Interview Guide
+# Q37: Design a Cloud Object Storage Service (AWS S3) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A cloud object storage service stores exabytes of unstructured objects (blobs, backups, media, data lakes) inside buckets with high durability (`99.999999999%` / "eleven nines"), multipart/streaming uploads, versioning/lifecycle policies, and background integrity verification—separating **immutable object/block storage nodes** from **distributed metadata & placement services**.

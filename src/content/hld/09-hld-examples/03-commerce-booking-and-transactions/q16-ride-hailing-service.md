@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q16]
 ---
 
-# Q16: Design a Ride-Hailing Service (Uber / Lyft) — Comprehensive SDE2 HLD Interview Guide
+# Q16: Design a Ride-Hailing Service (Uber / Lyft) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A ride-hailing backend ingests real-time GPS location updates from active drivers (e.g., `1M` active drivers pinging every `4` seconds $\approx 250,000$ location updates/sec), indexes spatial availability, matches riders to nearby available drivers in real time (`< 2` seconds), manages trip lifecycle state, and computes dynamic surge pricing.

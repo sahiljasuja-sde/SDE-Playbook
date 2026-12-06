@@ -5,9 +5,9 @@ subsection: "HLD Concepts - API Design and Communication"
 tags: [hld, system-design, topic-13]
 ---
 
-# WebSockets, Long Polling & Real-Time Push — Complete SDE2 Interview Guide
+# WebSockets, Long Polling & Real-Time Push — Complete  Interview Guide
 
-Real-time features—chat apps, collaborative docs, live order tracking, stock tickers, multiplayer games—require pushing updates from server to client with low latency. In SDE2 interviews, you must compare **Short Polling**, **Long Polling**, **Server-Sent Events (SSE)**, and **WebSockets**, and explain how to scale stateful connections across multiple servers.
+Real-time features—chat apps, collaborative docs, live order tracking, stock tickers, multiplayer games—require pushing updates from server to client with low latency. In  interviews, you must compare **Short Polling**, **Long Polling**, **Server-Sent Events (SSE)**, and **WebSockets**, and explain how to scale stateful connections across multiple servers.
 
 You should be able to explain:
 - Short Polling vs. Long Polling vs. Server-Sent Events (SSE) vs. WebSockets
@@ -64,7 +64,7 @@ Unlike stateless REST APIs, a WebSocket connection stays pinned to the specific 
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. How do you detect "half-open" / dead WebSocket connections when a mobile user loses cellular signal without sending a TCP `FIN`?**
 Use application-level **Ping / Pong heartbeats** (e.g., server sends `PING` every 20–30s; if no `PONG` returns within `10s`, close the socket and remove the user from the active connection registry). Relying solely on OS TCP keepalive defaults (often 2 hours!) leaves ghost connections and stale online presence for far too long.
@@ -242,7 +242,7 @@ A **WebSocket** provides a **persistent, full-duplex, bidirectional communicatio
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Real-Time Connection Hub, Heartbeat Monitor & Bounded Outbound Queue — SDE2 LLD Implementation
+# C++ Real-Time Connection Hub, Heartbeat Monitor & Bounded Outbound Queue —  LLD Implementation
 
 We'll implement a thread-safe **Real-Time WebSocket Session Hub** in C++17 demonstrating:
 1. **Session Registration & Presence Tracking** (`connectSession`, `disconnectSession`, `recordPong`)
@@ -427,7 +427,7 @@ g++ -std=c++17 -pthread realtime_session_hub.cpp -o realtime_session_hub
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Bounded Outbound Queue (`maxQueueDepth`):** Prevents a stalled client from causing unbounded memory allocation inside `std::deque<OutboundFrame>`.
 - **Heartbeat Timeout Eviction (`evictStaleSessions`):** Cleans up zombie sessions that lost network connectivity without sending a clean close frame.

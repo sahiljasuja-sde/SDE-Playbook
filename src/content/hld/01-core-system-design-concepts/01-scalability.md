@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Core System Design Concepts"
 tags: [hld, system-design, topic-01]
 ---
 
-# Scalability (Vertical vs. Horizontal Scaling) — Complete SDE2 Interview Guide
+# Scalability (Vertical vs. Horizontal Scaling) — Complete Interview Guide
 
-Scalability is the foundational capability of any production distributed system. At SDE2 level, you must go far beyond defining "scale up vs. scale out" and articulate stateful vs. stateless bottlenecks, auto-scaling mechanics, cold starts, connection draining, and why scaling one tier frequently shifts the bottleneck downstream.
+Scalability is the foundational capability of any production distributed system. At this level, you must go far beyond defining "scale up vs. scale out" and articulate stateful vs. stateless bottlenecks, auto-scaling mechanics, cold starts, connection draining, and why scaling one tier frequently shifts the bottleneck downstream.
 
 You should be able to explain:
 - What scalability actually measures (maintaining latency and throughput SLAs under rising load)
@@ -15,7 +15,7 @@ You should be able to explain:
 - Stateless vs. stateful services and why shared state blocks horizontal scaling
 - Auto-scaling triggers, cooldowns, warm-up / slow start, and connection draining
 - Why scaling the compute tier exposes database and downstream bottlenecks
-- Capacity estimation math for SDE2 interviews
+- Capacity estimation math for interviews
 - Follow-up questions an interviewer might ask
 
 ---
@@ -150,7 +150,7 @@ $$\text{Provisioned Instances} = \left\lceil \frac{50,000}{1,500 \times 0.70} \r
 
 ---
 
-## 7. SDE2 Interview Follow-Up Questions & Answers
+## 7.  Interview Follow-Up Questions & Answers
 
 **Q1. Why does scaling the application tier from 10 to 100 servers sometimes fail to increase total system throughput?**
 Because the bottleneck shifts to a shared downstream dependency—most commonly a single primary database, a hot Redis shard, or an external third-party API rate limit. In fact, 100 app servers opening 100 connections each (10,000 DB connections) can overwhelm the database's connection pool and worsen throughput via lock contention.
@@ -239,7 +239,7 @@ If each app server opens 50 DB connections and auto-scaling jumps from 10 to 200
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Auto-Scaler & Capacity Cluster Simulator — SDE2 LLD Implementation
+# C++ Auto-Scaler & Capacity Cluster Simulator —  LLD Implementation
 
 We'll implement a thread-safe **Auto-Scaling Compute Cluster Controller** in C++17 that models horizontal scaling lifecycle states:
 1. Provisioning nodes (`WARMING_UP` -> `READY` -> `DRAINING` -> `TERMINATED`)
@@ -512,7 +512,7 @@ g++ -std=c++17 -pthread autoscaler_cluster.cpp -o autoscaler_cluster
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Lifecycle Isolation (`WARMING_UP` vs. `READY` vs. `DRAINING`):** `routeRequest()` strictly selects `READY` nodes—never sending traffic to cold nodes still initializing or nodes draining prior to shutdown.
 - **RAII `RequestLease` with `weak_ptr`:** Guarantees `activeRequests` decrements on every exit path without extending `ClusterState`'s lifetime if the cluster shuts down.

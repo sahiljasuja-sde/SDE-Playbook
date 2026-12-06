@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q07]
 ---
 
-# Q7: Design Twitter / X (News Feed & Timeline) — Comprehensive SDE2 HLD Interview Guide
+# Q7: Design Twitter / X (News Feed & Timeline) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A microblogging timeline system lets users publish short posts, follow/unfollow accounts, and load their **Home Timeline** (posts from followed accounts) and **User Timeline** (posts authored by a specific user) at massive scale: `300M` DAU, `500M` posts/day (`~5,787` avg QPS, `100k` peak QPS), and `12B` timeline reads/day (`~138,889` avg QPS).

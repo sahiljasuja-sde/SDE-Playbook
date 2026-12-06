@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q33]
 ---
 
-# Q33: Design a Recommendation System — Comprehensive SDE2 HLD Interview Guide
+# Q33: Design a Recommendation System — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A recommendation system personalizes and ranks the top-`K` items (e.g., top `20` movies, products, or posts) out of a `10M+` item catalog for each user within a strict `< 100 ms` latency budget—combining **offline/nearline user & item embeddings**, **fast multi-source candidate generation (Vector ANN search + co-visitation/trending)**, **feature store hydration**, **heavy ML ranking**, and **business/diversity re-ranking + cold-start exploration**.

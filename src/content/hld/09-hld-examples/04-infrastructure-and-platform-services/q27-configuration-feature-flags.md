@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q27]
 ---
 
-# Q27: Design a Configuration & Feature Flags Service — Comprehensive SDE2 HLD Interview Guide
+# Q27: Design a Configuration & Feature Flags Service — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A configuration and feature flags service lets engineers dynamically toggle features, run gradual percentage rollouts (`0% -> 5% -> 25% -> 100%`), target specific user segments/attributes, and tune runtime parameters **without redeploying application code**—delivering flag evaluations with **near-zero (`< 1–5 ms`) latency** and **high availability** even if the central control plane is temporarily unreachable.

@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Distributed Systems and Messaging"
 tags: [hld, system-design, topic-26]
 ---
 
-# Distributed Transactions (2PC & Saga Pattern) — Complete SDE2 Interview Guide
+# Distributed Transactions (2PC & Saga Pattern) — Complete  Interview Guide
 
-When a business workflow spans multiple services or sharded databases—such as booking a trip (Flight + Hotel + Payment) or placing an order (Inventory + Payment + Shipment)—local ACID transactions no longer cover every boundary. At SDE2 level, you must compare **Two-Phase Commit (2PC)** against **Sagas (Choreography vs. Orchestration)** and design compensating actions and idempotency cleanly.
+When a business workflow spans multiple services or sharded databases—such as booking a trip (Flight + Hotel + Payment) or placing an order (Inventory + Payment + Shipment)—local ACID transactions no longer cover every boundary. At  level, you must compare **Two-Phase Commit (2PC)** against **Sagas (Choreography vs. Orchestration)** and design compensating actions and idempotency cleanly.
 
 You should be able to explain:
 - Why distributed transactions across independent databases/services cannot simply use a single `BEGIN ... COMMIT`
@@ -55,7 +55,7 @@ Saga (Asychronous Local TXs + Compensations on Failure):
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why is Two-Phase Commit (2PC) considered a "blocking" protocol?**
 After participants vote `YES` in Phase 1 (`PREPARE`), they must hold local locks and cannot unilaterally commit or abort until the coordinator sends the global decision. If the coordinator crashes right after sending `PREPARE` and before sending `COMMIT`, participants remain stuck in limbo holding locks until the coordinator recovers. (Three-Phase Commit attempts to reduce blocking windows, but still struggles under network partitions.)
@@ -82,7 +82,7 @@ Instead of updating the DB and publishing a Kafka/queue event in two non-atomic 
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Saga Orchestrator with Compensating Rollback & Idempotency — SDE2 LLD Implementation
+# C++ Saga Orchestrator with Compensating Rollback & Idempotency —  LLD Implementation
 
 We'll implement a clean **Orchestrated Saga Execution Engine** in C++17 demonstrating:
 1. **Sequential Forward Steps** where each step executes its action and records a compensation handler
@@ -229,7 +229,7 @@ g++ -std=c++17 saga_orchestrator.cpp -o saga_orchestrator
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **LIFO Compensation Order (`completedIndices.rbegin()`):** Reverts `DebitWallet600` first (`walletBalance` restored from `400` to `1000`), then `ReserveFlightSeat` (`seatReserved` reset to `false`), without invoking compensation for `BookAirportCab` which failed.
 - **Idempotency Keys (`completedForwardKeys` / `completedCompKeys`):** Prevents duplicate side effects when retrying or replaying steps after transient network failures.

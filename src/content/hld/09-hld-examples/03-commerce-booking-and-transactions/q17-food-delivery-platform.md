@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q17]
 ---
 
-# Q17: Design a Food Delivery Platform (DoorDash / UberEats) — Comprehensive SDE2 HLD Interview Guide
+# Q17: Design a Food Delivery Platform (DoorDash / UberEats) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A food delivery marketplace coordinates **three distinct actors—Consumers (Eaters), Merchants (Restaurants), and Couriers (Delivery Partners)**—across menu availability, order placement, kitchen preparation, courier dispatch, live delivery tracking, and order completion/refunds.

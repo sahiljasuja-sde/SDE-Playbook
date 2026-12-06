@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q06]
 ---
 
-# Q6: Design a Notification Delivery Platform — Comprehensive SDE2 HLD Interview Guide
+# Q6: Design a Notification Delivery Platform — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed notification delivery platform accepts notification requests from internal microservices (order confirmations, OTPs, payment alerts, social mentions, marketing campaigns) and dispatches them reliably across multiple channels (**Push [APNs / FCM], SMS, Email, In-App / WebSocket**) with priority handling, rate limiting, retries, and observability.

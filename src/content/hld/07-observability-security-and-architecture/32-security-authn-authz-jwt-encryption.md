@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Observability, Security, and Architecture"
 tags: [hld, system-design, topic-32]
 ---
 
-# Security & Authentication (AuthN/AuthZ, OAuth2/JWT, Encryption) — Complete SDE2 Interview Guide
+# Security & Authentication (AuthN/AuthZ, OAuth2/JWT, Encryption) — Complete  Interview Guide
 
-Security in distributed systems requires defending every boundary—client-to-edge, service-to-service, data-at-rest, and data-in-transit—while avoiding common token, session, and authorization bugs. At SDE2 level, you must clearly separate **AuthN vs. AuthZ**, explain **OAuth 2.0 vs. OIDC vs. JWT**, handle **token revocation/key rotation**, and compare **RBAC vs. ABAC**.
+Security in distributed systems requires defending every boundary—client-to-edge, service-to-service, data-at-rest, and data-in-transit—while avoiding common token, session, and authorization bugs. At  level, you must clearly separate **AuthN vs. AuthZ**, explain **OAuth 2.0 vs. OIDC vs. JWT**, handle **token revocation/key rotation**, and compare **RBAC vs. ABAC**.
 
 You should be able to explain:
 - **Authentication (AuthN)** vs. **Authorization (AuthZ)** and **RBAC** vs. **ABAC** (plus **IDOR / BOLA** object-ownership checks)
@@ -44,7 +44,7 @@ Client                    Auth Server (IdP)             Resource API
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why are JWT Access Tokens kept short-lived (e.g., 5–15 minutes) paired with longer-lived Refresh Tokens?**
 Because stateless JWTs are self-contained, a backend validating a JWT signature locally doesn't immediately know if a user logged out or had permissions revoked until the token expires. Shortening Access Token TTL limits the window of compromise, while **Refresh Tokens** (stored securely in an `HttpOnly` cookie or secure storage, rotated on use with reuse detection) let sessions continue smoothly and can be revoked centrally at the auth server.
@@ -75,7 +75,7 @@ Include a **`kid` (Key ID)** header in every JWT and publish active public keys 
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Token Validator with `kid` Key Rotation, Refresh Rotation & RBAC/Ownership AuthZ — SDE2 LLD Implementation
+# C++ Token Validator with `kid` Key Rotation, Refresh Rotation & RBAC/Ownership AuthZ —  LLD Implementation
 
 We'll implement a clean **Authentication & Authorization Guard** in C++17 demonstrating:
 1. **Multi-Key Signing & Verification by `kid` (Key ID)** supporting zero-downtime signing-key rotation and expiration enforcement (`exp`)
@@ -290,7 +290,7 @@ g++ -std=c++17 authn_authz_guard.cpp -o authn_authz_guard
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Zero-Downtime Key Rotation (`kid`):** `tokV1` continues validating seamlessly during the grace window after switching signing to `key-v2`, while expired tokens (`nowSec > expSec`) or retired-key tokens are rejected.
 - **Refresh Token Reuse Family Revocation:** Replaying an already-rotated refresh token (`r1`) revokes the entire token family rather than issuing a second session.

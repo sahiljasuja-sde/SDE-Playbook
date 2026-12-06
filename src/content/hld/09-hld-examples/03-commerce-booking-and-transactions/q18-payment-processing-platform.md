@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q18]
 ---
 
-# Q18: Design a Payment Processing Platform (Stripe / PayPal) — Comprehensive SDE2 HLD Interview Guide
+# Q18: Design a Payment Processing Platform (Stripe / PayPal) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A payment processing platform authorizes, captures, refunds, and settles financial transactions across payment methods, currencies, and third-party Payment Service Providers (PSPs) or card networks—guaranteeing **exactly-once financial side effects (idempotency)**, **zero money leakage (double-entry accounting)**, **resilient PSP routing/retries**, **webhook delivery**, and **daily financial reconciliation**.

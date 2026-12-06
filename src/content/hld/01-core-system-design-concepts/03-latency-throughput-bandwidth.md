@@ -5,14 +5,14 @@ subsection: "HLD Concepts - Core System Design Concepts"
 tags: [hld, system-design, topic-03]
 ---
 
-# Latency vs. Throughput vs. Bandwidth — Complete SDE2 Interview Guide
+# Latency vs. Throughput vs. Bandwidth — Complete  Interview Guide
 
-Understanding the relationship between **Latency**, **Throughput**, and **Bandwidth**—and why optimizing one frequently degrades the other—is essential for capacity planning, tail-latency debugging, and architectural tradeoffs in SDE2 interviews.
+Understanding the relationship between **Latency**, **Throughput**, and **Bandwidth**—and why optimizing one frequently degrades the other—is essential for capacity planning, tail-latency debugging, and architectural tradeoffs in  interviews.
 
 You should be able to explain:
 - Precise definitions and units of Latency, Throughput, and Bandwidth
 - The highway / pipe analogy and Little's Law ($L = \lambda \cdot W$)
-- Why average latency lies and why SDE2s optimize **p95 / p99 / p99.9** tail latency
+- Why average latency lies and why s optimize **p95 / p99 / p99.9** tail latency
 - The fundamental Latency vs. Throughput tradeoff (batching, Nagle's algorithm, queuing)
 - Practical techniques to lower latency vs. maximize throughput
 - Follow-up questions an interviewer might ask
@@ -98,7 +98,7 @@ Result: Much higher total RPS/MBps, but Req 1 pays up to 10 ms batching latency.
 
 ---
 
-## 6. SDE2 Interview Follow-Up Questions & Answers
+## 6.  Interview Follow-Up Questions & Answers
 
 **Q1. Can a system have high bandwidth, low throughput, and high latency simultaneously?**
 Yes. Example: transferring tiny 100-byte records synchronously one-by-one over a transoceanic 100 Gbps fiber link (`RTT = 150 ms`). Because each request waits 150 ms for an ACK before sending the next 100 bytes, throughput is capped at $\frac{100\text{ B}}{0.15\text{ s}} \approx 667\text{ B/s}$ despite 100 Gbps bandwidth. Fix: pipelining, larger TCP windows, and batching.

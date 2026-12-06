@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q09]
 ---
 
-# Q9: Design Instagram — Comprehensive SDE2 HLD Interview Guide
+# Q9: Design Instagram — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A photo-sharing social platform enables users to upload photos, apply edits/filters, follow other users, and browse personalized/chronological feeds at high scale (`500M` DAU, `100M` photo uploads/day $\approx 2,000$ uploads/sec).

@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Databases and Storage"
 tags: [hld, system-design, topic-18]
 ---
 
-# Database Indexes & Table Partitioning — Complete SDE2 Interview Guide
+# Database Indexes & Table Partitioning — Complete  Interview Guide
 
-Indexes and partitioning are the highest-leverage tools for turning multi-second full table scans into sub-millisecond lookups. At SDE2 level, you must compare **B+Trees vs. LSM-Trees**, explain **Clustered vs. Non-Clustered Indexes**, **Composite Index column order**, **Covering Indexes**, and **Table Partitioning** (Range, List, Hash).
+Indexes and partitioning are the highest-leverage tools for turning multi-second full table scans into sub-millisecond lookups. At  level, you must compare **B+Trees vs. LSM-Trees**, explain **Clustered vs. Non-Clustered Indexes**, **Composite Index column order**, **Covering Indexes**, and **Table Partitioning** (Range, List, Hash).
 
 You should be able to explain:
 - How **B+Trees** (read-optimized, in-place page updates) differ from **LSM-Trees** (write-optimized MemTable + SSTables + Compaction)
@@ -64,7 +64,7 @@ Partitioning splits a massive logical table (e.g., `events` with 5 billion rows)
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why are UUIDv4 primary keys bad for InnoDB / B+Tree clustered indexes compared to monotonic IDs (Snowflake / UUIDv7)?**
 Random UUIDv4 keys insert into arbitrary leaf pages across the entire B+Tree, causing frequent **page splits**, poor buffer-pool cache locality, and severe random disk I/O. Time-ordered IDs (**UUIDv7** or **Twitter Snowflake**) append monotonically to the rightmost leaf page, keeping hot pages in RAM and avoiding page fragmentation.
@@ -204,7 +204,7 @@ AspectAdding More / Wider IndexesFewer / Narrower IndexesRead LatencyMuch faster
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Mini LSM-Tree Storage Engine (WAL + MemTable + Immutable SSTables + Compaction) — SDE2 LLD Implementation
+# C++ Mini LSM-Tree Storage Engine (WAL + MemTable + Immutable SSTables + Compaction) —  LLD Implementation
 
 We'll implement a clean **LSM-Tree Key-Value Storage Engine** in C++17 demonstrating how modern write-optimized databases (RocksDB, Cassandra, ScyllaDB) work internally:
 1. **Write-Ahead Log (WAL)** durability record tracking
@@ -406,7 +406,7 @@ g++ -std=c++17 mini_lsm_engine.cpp -o mini_lsm_engine
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Append-Only Tombstone Deletes (`remove()`):** Instead of seeking on disk to erase `"user:1"` from SSTable #1, the engine appends a tombstone record with a newer `seqNo`, making deletes $O(\log M)$ in memory and cleaning up disk space lazily during `compact()`.
 - **Zone-Map Pruning (`key < minKey || key > maxKey`):** Skips binary-searching SSTables whose key range cannot contain the target key.

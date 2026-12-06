@@ -5,9 +5,9 @@ subsection: "HLD Concepts - API Design and Communication"
 tags: [hld, system-design, topic-15]
 ---
 
-# Rate Limiting & API Design — Complete SDE2 Interview Guide
+# Rate Limiting & API Design — Complete  Interview Guide
 
-Rate limiting protects services from abusive clients, noisy neighbors, runaway retry loops, and DDoS bursts—returning `HTTP 429 Too Many Requests` (ideally with `Retry-After` and `X-RateLimit-*` headers). Combined with clean API design principles, it is a core pillar of SDE2 interviews.
+Rate limiting protects services from abusive clients, noisy neighbors, runaway retry loops, and DDoS bursts—returning `HTTP 429 Too Many Requests` (ideally with `Retry-After` and `X-RateLimit-*` headers). Combined with clean API design principles, it is a core pillar of  interviews.
 
 You should be able to explain:
 - The four rate-limiting algorithms: **Fixed Window**, **Sliding Window Log/Counter**, **Token Bucket**, and **Leaky Bucket**
@@ -53,7 +53,7 @@ In a multi-instance deployment, per-instance memory counters allow a client hitt
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why is the Token Bucket algorithm often preferred over Fixed Window for public APIs?**
 Fixed Window suffers from edge-of-window spikes (100 requests at `0:59` plus 100 requests at `1:01` = 200 requests in 2 seconds) and doesn't naturally model legitimate short user bursts (such as a browser loading 15 assets/API calls on page open). Token Bucket accumulates tokens at a steady rate up to `burstCapacity`, allowing legitimate bursts while capping sustained throughput.
@@ -280,7 +280,7 @@ API Design ChoiceBenefitCost / TradeoffSync Request/Response (200/201)Immediate 
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Token Bucket & Sliding Window Rate Limiter — SDE2 LLD Implementation
+# C++ Token Bucket & Sliding Window Rate Limiter —  LLD Implementation
 
 We'll implement a thread-safe **Multi-Key Rate Limiter** in C++17 supporting:
 1. **Token Bucket Limiter** (`refillRatePerSec`, `burstCapacity`) allowing controlled bursts while enforcing average rate
@@ -464,7 +464,7 @@ g++ -std=c++17 -pthread rate_limiter.cpp -o rate_limiter
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Lazy Refill on Lookup (`nowMs > b.lastRefillMs`):** Avoids spawning a background timer thread per user bucket by computing accrued tokens lazily whenever a request for `key` arrives.
 - **Weighted Sliding Window Approximation:** Combines `prevCount * prevWeight + currCount` in $O(1)$ memory to smooth window-edge bursts without storing every individual timestamp.

@@ -5,7 +5,7 @@ subsection: "HLD Examples - Core Services and Storage"
 tags: [hld, system-design, example, q05]
 ---
 
-# Q5: Design a File Storage & Sharing Service (Dropbox / Google Drive) — Comprehensive SDE2 HLD Interview Guide
+# Q5: Design a File Storage & Sharing Service (Dropbox / Google Drive) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A cloud file storage and sync service lets users upload, organize, share, edit, and sync files across multiple devices—including very large files (up to `50 GB`)—while minimizing bandwidth via **chunking and delta sync**, avoiding redundant storage via **content-addressable deduplication**, and maintaining **multi-device consistency**.

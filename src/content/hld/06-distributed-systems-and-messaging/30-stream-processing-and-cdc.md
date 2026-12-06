@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Distributed Systems and Messaging"
 tags: [hld, system-design, topic-30]
 ---
 
-# Stream Processing & Change Data Capture (CDC) — Complete SDE2 Interview Guide
+# Stream Processing & Change Data Capture (CDC) — Complete  Interview Guide
 
 Modern data architectures rely on **Stream Processing** (Flink, Kafka Streams, Spark Structured Streaming) for low-latency aggregations over unbounded event streams, and **Change Data Capture (CDC)** (Debezium tailing DB WAL/binlogs) to stream database mutations reliably into caches, search indexes, and data lakes.
 
@@ -50,7 +50,7 @@ Instead of asking applications to dual-write to SQL + Redis + Elasticsearch (whi
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. Why is Event Time preferred over Processing Time for aggregations like "purchases per minute"?**
 Processing time measures when the stream processor *receives* the event—so a mobile user whose phone was offline for 10 minutes and then synced would skew the *current* minute's metrics instead of the minute the purchase actually occurred. Event time groups events by their true occurrence timestamp, using **watermarks** to bound how long window state waits for out-of-order arrivals.
@@ -133,7 +133,7 @@ If an application writes to **both** the database and a message broker (`db.save
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Event-Time Tumbling Window Aggregator with Watermarks & CDC Sink — SDE2 LLD Implementation
+# C++ Event-Time Tumbling Window Aggregator with Watermarks & CDC Sink —  LLD Implementation
 
 We'll implement a clean **Event-Time Tumbling Window Stream Aggregator & CDC Event Router** in C++17 demonstrating:
 1. **Event-Time Bucketing** (`windowStart = (eventTimeSec / windowSizeSec) * windowSizeSec`) handling out-of-order events
@@ -314,7 +314,7 @@ g++ -std=c++17 stream_window_cdc.cpp -o stream_window_cdc
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Event-Time Window Bucketing (`(eventTimeSec / windowSizeSec) * windowSizeSec`):** Groups out-of-order events (`135s`, then `122s`, then `150s`) into their exact event-time window `[120..180)` regardless of arrival order.
 - **Watermark Cutoff:** Once `watermarkSec` reaches `winEnd`, the window closes and late events past that watermark are cleanly rejected.

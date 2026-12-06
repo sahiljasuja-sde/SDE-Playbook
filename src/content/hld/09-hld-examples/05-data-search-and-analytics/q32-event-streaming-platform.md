@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q32]
 ---
 
-# Q32: Design an Event Streaming Platform (Kafka-style) — Comprehensive SDE2 HLD Interview Guide
+# Q32: Design an Event Streaming Platform (Kafka-style) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed event streaming platform acts as a high-throughput, durable, partitioned append-only commit log supporting pub/sub fan-out, consumer groups with independent offset tracking, partition replication with In-Sync Replicas (ISR), and replayable retention across terabytes of data per hour.

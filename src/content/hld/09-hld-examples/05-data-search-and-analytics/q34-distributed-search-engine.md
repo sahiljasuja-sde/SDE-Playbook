@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q34]
 ---
 
-# Q34: Design a Distributed Search Engine — Comprehensive SDE2 HLD Interview Guide
+# Q34: Design a Distributed Search Engine — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed search engine indexes large document/item collections and serves low-latency relevance-ranked queries (`TF-IDF` / `BM25` / hybrid ranking) across millions or billions of documents—using **inverted indexes, term dictionaries, compressed posting lists, shard-level scatter-gather execution, and near-real-time / batch segment indexing**.

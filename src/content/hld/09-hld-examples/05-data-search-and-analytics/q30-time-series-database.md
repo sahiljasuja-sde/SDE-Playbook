@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q30]
 ---
 
-# Q30: Design a Time-Series Database (InfluxDB Backend) — Comprehensive SDE2 HLD Interview Guide
+# Q30: Design a Time-Series Database (InfluxDB Backend) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A time-series database (TSDB) ingests high-volume, append-only timestamped measurements (`(metric_name, tags/labels, timestamp, value)`—e.g., `10M` data points/sec) and executes fast time-range scans, aggregations (`AVG`, `MAX`, `PERCENTILE`), downsampling/rollups, and retention-based expiration.

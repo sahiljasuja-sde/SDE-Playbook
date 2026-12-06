@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Caching, Coordination, and Consensus"
 tags: [hld, system-design, topic-23]
 ---
 
-# Content Delivery Network (CDN) — Complete SDE2 Interview Guide
+# Content Delivery Network (CDN) — Complete  Interview Guide
 
 A **CDN** is a globally distributed network of Edge Points of Presence (PoPs) that caches static and dynamic/API content physically close to end users, slashing round-trip latency and offloading 80–95%+ of bandwidth from origin servers.
 
@@ -51,7 +51,7 @@ Users (Mumbai)    ---> [Edge PoP: BOM] --(Miss)--> [Regional Origin Shield] --(1
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. How does a CDN speed up *uncacheable* dynamic API requests (Dynamic Site Acceleration)?**
 1. **Persistent Warm Connections:** Edge PoPs maintain pre-warmed, multiplexed TLS/HTTP2 connections to the Origin, saving end users 2–3 transoceanic TCP + TLS handshake RTTs.
@@ -140,7 +140,7 @@ A **Content Delivery Network (CDN)** is a globally distributed network of **Edge
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Multi-Tier CDN Simulator (Edge PoPs + Origin Shield + Signed URLs + Tag Purge) — SDE2 LLD Implementation
+# C++ Multi-Tier CDN Simulator (Edge PoPs + Origin Shield + Signed URLs + Tag Purge) —  LLD Implementation
 
 We'll implement a clean **Multi-Tier CDN Edge & Origin Shield Simulator** in C++17 demonstrating:
 1. **Hierarchical Pull Caching (`Edge PoP -> Regional Origin Shield -> Origin Server`)** so misses across multiple global PoPs coalesce at the Origin Shield
@@ -360,7 +360,7 @@ g++ -std=c++17 cdn_edge_shield.cpp -o cdn_edge_shield
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Origin Shield Coalescing:** When `Edge-BLR` fetches `/catalog/item-42.json`, it populates both `Edge-BLR` and `Shield-AP-South`. When `Edge-BOM` subsequently misses locally, it hits `Shield-AP-South` without hitting `OriginServer`.
 - **Surrogate Tag Invalidation:** Reverse-indexing `tagToPaths` enables $O(1)$ lookup of all URLs tagged with `"item-42"` for instant purging.

@@ -5,7 +5,7 @@ subsection: "HLD Examples - Data, Search, and Analytics"
 tags: [hld, system-design, example, q35]
 ---
 
-# Q35: Design a Global Traffic Routing System — Comprehensive SDE2 HLD Interview Guide
+# Q35: Design a Global Traffic Routing System — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A global traffic routing system directs end-user traffic from anywhere in the world to the nearest, healthiest edge Point of Presence (PoP) or cloud region—combining **DNS routing (latency/geo/weighted)**, **Anycast BGP routing**, **continuous multi-probe health checking**, **graceful drain/failover**, and **edge DDoS/traffic shaping**.

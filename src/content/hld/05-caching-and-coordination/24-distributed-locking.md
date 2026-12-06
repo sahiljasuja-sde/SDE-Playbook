@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Caching, Coordination, and Consensus"
 tags: [hld, system-design, topic-24]
 ---
 
-# Distributed Locking & Fencing Tokens — Complete SDE2 Interview Guide
+# Distributed Locking & Fencing Tokens — Complete  Interview Guide
 
-Distributed locks coordinate mutually exclusive access to shared resources across independent machines—such as preventing double seat reservations, ensuring only one cron worker runs a billing job, or serializing updates to an external non-transactional resource. At SDE2 level, you must know how to build safe distributed locks and why **TTL expiration without Fencing Tokens is broken**.
+Distributed locks coordinate mutually exclusive access to shared resources across independent machines—such as preventing double seat reservations, ensuring only one cron worker runs a billing job, or serializing updates to an external non-transactional resource. At  level, you must know how to build safe distributed locks and why **TTL expiration without Fencing Tokens is broken**.
 
 You should be able to explain:
 - Why distributed locks need **Owner Tokens (UUIDs)** for safe unlock (`SET key owner_uuid NX PX 10000` + atomic Lua compare-and-delete)
@@ -64,7 +64,7 @@ Client 1           Lock Service (Redis)           Shared Storage
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why can asynchronous Redis primary-replica failover violate mutual exclusion for a Redis lock?**
 1. Client A acquires `lock:X` on Redis Primary.
@@ -155,7 +155,7 @@ A **distributed lock** coordinates **mutually exclusive access** to a shared res
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Distributed Lock Manager with Owner Tokens, Lease TTL & Storage Fencing — SDE2 LLD Implementation
+# C++ Distributed Lock Manager with Owner Tokens, Lease TTL & Storage Fencing —  LLD Implementation
 
 We'll implement a thread-safe **Distributed Lock Coordinator & Fenced Resource Store** in C++17 demonstrating:
 1. **Atomic Acquire (`SET NX PX` semantics)** returning a `LockLease` with `ownerToken` and monotonic `fencingToken`
@@ -311,7 +311,7 @@ g++ -std=c++17 -pthread distributed_lock_fencing.cpp -o distributed_lock_fencing
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Dual Protection Against Zombie Workers:** Even after `worker-A`'s 5-second lease expires during a stall, `FencedResourceStore` rejects its delayed write (`1 < 2`) *and* `dlm.release("seat:12A", "worker-A")` refuses to release `worker-B`'s active lock.
 Topic 25: Consensus & Leader Election (Raft, Paxos, Quorum, Split-Brain)

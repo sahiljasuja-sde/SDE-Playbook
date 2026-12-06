@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q24]
 ---
 
-# Q24: Design a Distributed File Storage Service (Google Drive / Dropbox) — Comprehensive SDE2 HLD Interview Guide
+# Q24: Design a Distributed File Storage Service (Google Drive / Dropbox) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed file storage and sync service lets users upload, organize (folders/sharing), version, download, and sync files across multiple devices reliably—using **chunking/block splitting, content-addressed deduplication (SHA-256), delta sync, and metadata/block-store separation** so editing a 10 MB section of a 2 GB file doesn't re-upload the entire 2 GB file.

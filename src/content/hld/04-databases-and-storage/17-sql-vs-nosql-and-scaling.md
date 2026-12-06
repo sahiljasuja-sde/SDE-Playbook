@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Databases and Storage"
 tags: [hld, system-design, topic-17]
 ---
 
-# SQL vs. NoSQL & Database Scaling Patterns — Complete SDE2 Interview Guide
+# SQL vs. NoSQL & Database Scaling Patterns — Complete  Interview Guide
 
-In almost every SDE2 system design interview, you must justify choosing SQL vs. NoSQL (or a hybrid of both) and walk through the exact scaling progression as data size and QPS grow from thousands to hundreds of millions of users.
+In almost every  system design interview, you must justify choosing SQL vs. NoSQL (or a hybrid of both) and walk through the exact scaling progression as data size and QPS grow from thousands to hundreds of millions of users.
 
 You should be able to explain:
 - Schema-on-write (SQL) vs. schema-on-read / access-pattern-driven modeling (NoSQL)
@@ -52,7 +52,7 @@ Stage 5: CQRS + Cold Archival (move >1yr old rows to S3/Parquet; separate read p
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why do teams often start with PostgreSQL even for large-scale systems, and when do they finally migrate a table to NoSQL?**
 Modern PostgreSQL with proper indexes, partitioning, Redis caching, and read replicas handles tens of thousands of QPS and multi-terabyte datasets while preserving ACID guarantees and ad-hoc querying. Teams migrate specific tables to DynamoDB/Cassandra when **sustained write throughput** saturates a single primary node's disk/WAL IOPS or when datasets grow to tens/hundreds of terabytes with simple key-range access patterns.
@@ -190,7 +190,7 @@ As read/write QPS or dataset size grows beyond a single database instance, scali
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Read/Write Split Router with Lag-Aware Replica Selection & CQRS Projector — SDE2 LLD Implementation
+# C++ Read/Write Split Router with Lag-Aware Replica Selection & CQRS Projector —  LLD Implementation
 
 We'll implement a thread-safe **Database Read/Write Router & CQRS Read-Model Projector** in C++17 demonstrating:
 1. **Primary vs. Read Replica Routing** (routing all writes to Primary and load-balancing reads across healthy replicas)
@@ -372,7 +372,7 @@ g++ -std=c++17 -pthread rw_split_cqrs_router.cpp -o rw_split_cqrs_router
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Read-Your-Own-Writes (RYOW) Session Window:** Solves the classic bug where a user updates their profile or places an order on Primary and immediately reloads the page against a lagging replica only to see their old state missing.
 - **Replication Lag Circuit Breaker:** Automatically stops routing reads to replicas whose `replicationLagMs > maxAcceptableLagMs`, preventing stale reads during replication spikes.

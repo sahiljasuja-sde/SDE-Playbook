@@ -5,7 +5,7 @@ subsection: "HLD Examples - Infrastructure and Platform Services"
 tags: [hld, system-design, example, q23]
 ---
 
-# Q23: Design a Distributed Job Scheduler — Comprehensive SDE2 HLD Interview Guide
+# Q23: Design a Distributed Job Scheduler — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed job scheduler runs millions of one-off or recurring/cron tasks across a distributed worker fleet with high timing accuracy (e.g., `< 1s` skew), fault tolerance against coordinator/worker crashes, and protection against duplicate execution.

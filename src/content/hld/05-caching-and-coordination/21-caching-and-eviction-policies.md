@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Caching, Coordination, and Consensus"
 tags: [hld, system-design, topic-21]
 ---
 
-# Caching & Eviction Policies — Complete SDE2 Interview Guide
+# Caching & Eviction Policies — Complete  Interview Guide
 
-Caching is the single most common lever for slashing read latency from tens of milliseconds (disk/DB) to sub-millisecond RAM lookups while shielding databases from read saturation. At SDE2 level, you must compare caching read/write strategies, explain how **LRU**, **LFU**, and **W-TinyLFU** work internally, and handle **cache invalidation** race conditions.
+Caching is the single most common lever for slashing read latency from tens of milliseconds (disk/DB) to sub-millisecond RAM lookups while shielding databases from read saturation. At  level, you must compare caching read/write strategies, explain how **LRU**, **LFU**, and **W-TinyLFU** work internally, and handle **cache invalidation** race conditions.
 
 You should be able to explain:
 - **Cache-Aside (Lazy Loading)** vs. **Read-Through** vs. **Write-Through** vs. **Write-Behind (Write-Back)** vs. **Write-Around**
@@ -62,7 +62,7 @@ Why does **Delete Cache on Write** still have a rare race condition, and how is 
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. On a database write in Cache-Aside, why should you `DELETE` the cache key instead of `SET`ting the new value in cache?**
 1. **Race conditions:** Two concurrent writes (`W1` then `W2`) can execute in order `W1 -> W2` in the DB, but arrive at Redis out of order (`W2` then `W1`), leaving stale `W1` cached. Deleting is idempotent.
@@ -392,7 +392,7 @@ PolicyBest Workload PatternMain WeaknessLRUStrong recency / temporal locality (s
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Thread-Safe O(1) LRU Cache & O(1) LFU Cache with TTL Expiration — SDE2 LLD Implementation
+# C++ Thread-Safe O(1) LRU Cache & O(1) LFU Cache with TTL Expiration —  LLD Implementation
 
 We'll implement both an **$O(1)$ Thread-Safe LRU Cache (with per-entry TTL + jitter)** and an **$O(1)$ LFU Cache** in C++17 using STL containers (`std::list` + `std::unordered_map`).
 
@@ -614,7 +614,7 @@ g++ -std=c++17 -pthread lru_lfu_caches.cpp -o lru_lfu_caches
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Zero-Allocation $O(1)$ Reordering (`std::list::splice`):** Moving an existing node to the MRU front via `splice()` relinks list pointers in $O(1)$ without allocating/freeing nodes or invalidating existing iterators stored in `lookup`.
 - **Scan Resistance in LFU:** Even though `"one_hit_scan"` was inserted more recently than `"hot_item"`, LFU evicts `"one_hit_scan"` (`freq=1`) rather than `"hot_item"` (`freq=3`).

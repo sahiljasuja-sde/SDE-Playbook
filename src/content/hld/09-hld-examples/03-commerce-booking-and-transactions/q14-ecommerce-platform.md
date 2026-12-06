@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q14]
 ---
 
-# Q14: Design an E-commerce Platform (Amazon Storefront) — Comprehensive SDE2 HLD Interview Guide
+# Q14: Design an E-commerce Platform (Amazon Storefront) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 An e-commerce storefront enables product discovery/search, shopping cart management, inventory holds, checkout, order placement, and payment processing while preserving stock accuracy under normal traffic and flash-sale spikes.

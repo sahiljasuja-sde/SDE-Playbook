@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q11]
 ---
 
-# Q11: Design a Video Streaming Platform (YouTube / Netflix) — Comprehensive SDE2 HLD Interview Guide
+# Q11: Design a Video Streaming Platform (YouTube / Netflix) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A Video-on-Demand (VOD) streaming platform lets creators/publishers upload large video files, transcodes them into **multiple resolutions and bitrates (e.g., 4K, 1080p, 720p, 480p, 360p)**, generates **Adaptive Bitrate (ABR) manifests (HLS / DASH)**, and streams short video segments over a **global CDN** with minimal startup delay and zero buffering. The roadmap highlights a demanding ingestion rate such as **`500` hours of video uploaded per minute**.

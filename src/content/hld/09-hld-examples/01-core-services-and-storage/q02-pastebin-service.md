@@ -5,7 +5,7 @@ subsection: "HLD Examples - Core Services and Storage"
 tags: [hld, system-design, example, q02]
 ---
 
-# Q2: Design a Pastebin Service — Comprehensive SDE2 HLD Interview Guide
+# Q2: Design a Pastebin Service — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A Pastebin service lets users upload text payloads (e.g., logs, code snippets, JSON/configs up to `1 MB`) and receive a unique, shareable URL with optional expiration (TTL) and access controls. The roadmap specifies `10M` pastes/day and `100M` views/day (`~10:1` read/write ratio).

@@ -5,7 +5,7 @@ subsection: "HLD Examples - Global Systems and Resilience"
 tags: [hld, system-design, example, q39]
 ---
 
-# Q39: Design a Workflow Orchestration Engine (Temporal / Airflow) — Comprehensive SDE2 HLD Interview Guide
+# Q39: Design a Workflow Orchestration Engine (Temporal / Airflow) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A durable workflow orchestration engine executes multi-step business workflows (e.g., user onboarding, order fulfillment, payment/inventory sagas with retries, timers, signals, and compensation) such that **workflow progress survives worker crashes, restarts, and network blips automatically**—using **event sourcing (append-only workflow history)**, **deterministic replay**, **task queues/matchers**, and **versioned workflow definitions**.

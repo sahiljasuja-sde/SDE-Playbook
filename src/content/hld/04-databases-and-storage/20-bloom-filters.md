@@ -5,7 +5,7 @@ subsection: "HLD Concepts - Databases and Storage"
 tags: [hld, system-design, topic-20]
 ---
 
-# Bloom Filters — Complete SDE2 Interview Guide
+# Bloom Filters — Complete  Interview Guide
 
 A **Bloom Filter** is a space-efficient probabilistic data structure used across storage engines (RocksDB, Cassandra, PostgreSQL), caches (preventing cache penetration), CDNs (one-hit-wonder filtering), and web crawlers to test set membership in $O(k)$ time using just a few bits per item.
 
@@ -65,7 +65,7 @@ All 100 million existence checks fit inside **120 MB of RAM**!
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. Why can't you delete an element from a standard Bloom Filter by clearing its $k$ bits to `0`?**
 Because multiple inserted elements share overlapping bit positions! Clearing bit `4` when deleting `"user:42"` would also clear a bit needed by `"user:77"`, introducing **false negatives** and violating the Bloom filter's core guarantee.
@@ -207,7 +207,7 @@ AspectBloom FilterExact Hash Set / DB IndexMemory UsageTiny (~10 bits per item f
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Optimal Bloom Filter & Counting Bloom Filter (Kirsch-Mitzenmacher Double Hashing) — SDE2 LLD Implementation
+# C++ Optimal Bloom Filter & Counting Bloom Filter (Kirsch-Mitzenmacher Double Hashing) —  LLD Implementation
 
 We'll implement both a space-optimal **Standard Bloom Filter** and a deletion-capable **Counting Bloom Filter** in C++17 featuring:
 1. Automatic optimal bit-size $m$ and hash-count $k$ derivation from `(expectedElements, falsePositiveRate)`
@@ -421,7 +421,7 @@ g++ -std=c++17 -O2 bloom_filter.cpp -o bloom_filter
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Bit-Packed `vector<uint64_t>` Storage (`words[pos >> 6] |= (1ULL << (pos & 63U))`):** Avoids `std::vector<bool>` proxy pitfalls while achieving dense 1-bit-per-slot memory layout.
 - **Saturating 8-Bit Counters (`counters[idx] < 255`):** Prevents counter wrap-around (`255 -> 0`) in `CountingBloomFilter` under heavy hash collisions, which would otherwise introduce false negatives.

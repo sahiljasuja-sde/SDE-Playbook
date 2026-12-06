@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Databases and Storage"
 tags: [hld, system-design, topic-16]
 ---
 
-# Database Types & ACID Properties — Complete SDE2 Interview Guide
+# Database Types & ACID Properties — Complete  Interview Guide
 
-Choosing the right storage engine—and understanding what guarantees your database actually enforces under concurrent load and crashes—is a core SDE2 skill. Interviewers expect you to map workload shapes to storage families (Relational, Key-Value, Document, Wide-Column, Graph, Time-Series, Vector/Search) and explain **ACID** and **Isolation Levels** with precision.
+Choosing the right storage engine—and understanding what guarantees your database actually enforces under concurrent load and crashes—is a core  skill. Interviewers expect you to map workload shapes to storage families (Relational, Key-Value, Document, Wide-Column, Graph, Time-Series, Vector/Search) and explain **ACID** and **Isolation Levels** with precision.
 
 You should be able to explain:
 - When to use Relational vs. Key-Value vs. Document vs. Wide-Column vs. Graph vs. Time-Series vs. Vector databases
@@ -54,7 +54,7 @@ Under Snapshot Isolation (`Repeatable Read`), two concurrent transactions read a
 
 ---
 
-## 4. SDE2 Interview Follow-Up Questions & Answers
+## 4.  Interview Follow-Up Questions & Answers
 
 **Q1. How does MVCC (Multi-Version Concurrency Control) allow readers and writers not to block each other?**
 Instead of overwriting a row in place and holding exclusive locks during reads, MVCC creates a new version of the row tagged with the creating transaction ID (`xmin`). Concurrent readers read the latest committed version visible as of their snapshot timestamp, so **readers never block writers and writers never block readers**. Background vacuuming/compaction cleans up obsolete row versions later.
@@ -202,7 +202,7 @@ DimensionStronger Isolation (Repeatable Read / Serializable)Weaker Isolation (Re
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Transactional KV Store with Write-Ahead Log (WAL) & MVCC Snapshot Isolation — SDE2 LLD Implementation
+# C++ Transactional KV Store with Write-Ahead Log (WAL) & MVCC Snapshot Isolation —  LLD Implementation
 
 We'll implement an in-memory **ACID Key-Value Storage Engine** in C++17 demonstrating:
 1. **Write-Ahead Logging (WAL):** Appending `BEGIN`, `PUT`, `COMMIT`, and `ABORT` records prior to mutating visible state
@@ -421,7 +421,7 @@ g++ -std=c++17 -pthread mvcc_wal_engine.cpp -o mvcc_wal_engine
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Repeatable Snapshot Isolation (`rIt->commitTs <= snapshotTs`):** Even after `TX1` commits `"1200"`, `TX2` reads `"1000"` from its frozen snapshot without blocking or acquiring read locks.
 - **RAII Auto-Rollback in `~Transaction()`:** If an exception is thrown mid-transaction before `commit()`, the destructor automatically records an `ABORT` in the WAL so partial uncommitted writes never leak.

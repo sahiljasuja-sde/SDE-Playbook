@@ -5,7 +5,7 @@ subsection: "HLD Examples - Global Systems and Resilience"
 tags: [hld, system-design, example, q40]
 ---
 
-# Q40: Design a Highly Available Service with Disaster Recovery (DR) — Comprehensive SDE2 HLD Interview Guide
+# Q40: Design a Highly Available Service with Disaster Recovery (DR) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A disaster recovery (DR) architecture ensures a critical service—such as a mission-critical banking/transaction system—can survive catastrophic regional/AZ outages or severe corruptions within explicit **RPO (Recovery Point Objective — max tolerable data loss)** and **RTO (Recovery Time Objective — max tolerable downtime to restore service)** targets, while preventing **split-brain** and **validating readiness continuously via chaos/failover drills**.

@@ -5,9 +5,9 @@ subsection: "HLD Concepts - Networking Fundamentals"
 tags: [hld, system-design, topic-10]
 ---
 
-# HTTP/HTTPS, TCP vs. UDP & Checksums — Complete SDE2 Interview Guide
+# HTTP/HTTPS, TCP vs. UDP & Checksums — Complete  Interview Guide
 
-Transport and application protocols determine connection startup latency, head-of-line blocking, security, and data integrity across every service hop. At SDE2 level, you must compare HTTP/1.1, HTTP/2, and HTTP/3 (QUIC), explain TLS 1.3's 1-RTT handshake, articulate TCP vs. UDP congestion/reliability tradeoffs, and explain how checksums detect silent corruption.
+Transport and application protocols determine connection startup latency, head-of-line blocking, security, and data integrity across every service hop. At  level, you must compare HTTP/1.1, HTTP/2, and HTTP/3 (QUIC), explain TLS 1.3's 1-RTT handshake, articulate TCP vs. UDP congestion/reliability tradeoffs, and explain how checksums detect silent corruption.
 
 You should be able to explain:
 - Evolution from **HTTP/1.1 -> HTTP/2 -> HTTP/3 (QUIC)** and **Head-of-Line (HoL) blocking**
@@ -77,7 +77,7 @@ Hardware bugs, flaky NICs, and cosmic-ray bit flips ("silent data corruption") c
 
 ---
 
-## 5. SDE2 Interview Follow-Up Questions & Answers
+## 5.  Interview Follow-Up Questions & Answers
 
 **Q1. Why is HTTP/3 (QUIC) particularly faster on mobile networks when switching from Wi-Fi to 5G?**
 In TCP, a connection is bound to `(Client IP, Client Port, Server IP, Server Port)`. When a phone switches from Wi-Fi to cellular, its IP changes—breaking all existing TCP connections and forcing new TCP + TLS handshakes. QUIC identifies connections using a **64-bit Connection ID** inside the UDP payload, migrating seamlessly across IP changes without dropping streams.
@@ -317,7 +317,7 @@ Q: Why isn't TCP's built-in checksum alone enough for end-to-end data integrity 
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Framed Packet Framing, CRC32 Integrity Verifier & HTTP/2 Stream Multiplexer — SDE2 LLD Implementation
+# C++ Framed Packet Framing, CRC32 Integrity Verifier & HTTP/2 Stream Multiplexer —  LLD Implementation
 
 We'll implement a clean **Multiplexed Frame Protocol & CRC32 Integrity Engine** in C++17 demonstrating:
 1. **Standard IEEE 802.3 CRC32 Checksum** computation and bit-corruption detection
@@ -525,7 +525,7 @@ g++ -std=c++17 multiplexed_frame_crc32.cpp -o multiplexed_frame_crc32
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Explicit Length-Prefixed Framing (`[4B streamId][1B flags][4B len]`):** TCP is an unframed byte stream, not a message protocol; encoding explicit payload lengths tells receivers exact frame boundaries.
 - **Stream Multiplexing:** Stream 3 completes without waiting for Stream 1's second chunk—demonstrating how HTTP/2 and gRPC eliminate application-layer Head-of-Line blocking over a single connection.

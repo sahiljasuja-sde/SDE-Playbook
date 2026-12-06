@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q20]
 ---
 
-# Q20: Design a Hotel Reservation System — Comprehensive SDE2 HLD Interview Guide
+# Q20: Design a Hotel Reservation System — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A hotel reservation system lets travelers search room availability by `(hotel_id, room_type_id, check_in_date, check_out_date)`, place temporary holds or bookings, prevent double-booking across concurrent users and OTAs/channels, and handle cancellations, modifications, and refunds reliably.

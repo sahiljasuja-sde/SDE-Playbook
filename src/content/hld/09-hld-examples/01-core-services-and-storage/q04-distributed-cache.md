@@ -5,7 +5,7 @@ subsection: "HLD Examples - Core Services and Storage"
 tags: [hld, system-design, example, q04]
 ---
 
-# Q4: Design a Distributed Cache — Comprehensive SDE2 HLD Interview Guide
+# Q4: Design a Distributed Cache — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed cache is a horizontally scalable, low-latency in-memory key-value layer (`< 10 ms`, often sub-millisecond in-region) designed to absorb read/write bursts (`100M` QPS across a cluster) and protect backing databases and compute tiers.

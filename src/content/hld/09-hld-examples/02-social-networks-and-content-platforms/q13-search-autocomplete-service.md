@@ -5,7 +5,7 @@ subsection: "HLD Examples - Social Networks and Content Platforms"
 tags: [hld, system-design, example, q13]
 ---
 
-# Q13: Design a Search Autocomplete Service (Typeahead) — Comprehensive SDE2 HLD Interview Guide
+# Q13: Design a Search Autocomplete Service (Typeahead) — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A search autocomplete (typeahead) service suggests top `K` (e.g., `5–10`) search query completions in real time as a user types each character (`"sy"` $\rightarrow$ `"system design"`, `"synapse"`, ...), typically targeting **`< 50–100 ms` end-to-end latency** (including network) so suggestions feel instantaneous.

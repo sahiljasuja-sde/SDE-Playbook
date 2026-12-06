@@ -5,7 +5,7 @@ subsection: "HLD Examples - Commerce, Booking, and Transactions"
 tags: [hld, system-design, example, q19]
 ---
 
-# Q19: Design a Distributed Inventory Management System — Comprehensive SDE2 HLD Interview Guide
+# Q19: Design a Distributed Inventory Management System — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A distributed inventory management system tracks stock across warehouses, fulfillment centers, and virtual channels/SKUs (`available`, `reserved`, `committed/sold`, `damaged/in-transit`), handles high-concurrency reservations and checkouts without overselling, and syncs accurate stock views to storefronts and order workflows.

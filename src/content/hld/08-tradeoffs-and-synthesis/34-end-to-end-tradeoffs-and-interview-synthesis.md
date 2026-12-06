@@ -5,19 +5,19 @@ subsection: "HLD Concepts - Trade-offs and Interview Synthesis"
 tags: [hld, system-design, topic-34]
 ---
 
-# End-to-End Tradeoffs & Interview Synthesis — Complete SDE2 Interview Guide
+# End-to-End Tradeoffs & Interview Synthesis — Complete  Interview Guide
 
-In an SDE2 System Design interview, individual technologies only earn points when you tie them together coherently: state clear **assumptions & scale math**, propose a **clean baseline architecture**, surface **bottlenecks & failure modes**, and **justify every tradeoff** explicitly.
+In an  System Design interview, individual technologies only earn points when you tie them together coherently: state clear **assumptions & scale math**, propose a **clean baseline architecture**, surface **bottlenecks & failure modes**, and **justify every tradeoff** explicitly.
 
 You should be able to execute:
-- A structured **45-minute SDE2 Interview Blueprint** (Requirements -> Capacity Estimation -> High-Level Design -> Deep Dives -> Bottlenecks & Tradeoffs)
+- A structured **45-minute  Interview Blueprint** (Requirements -> Capacity Estimation -> High-Level Design -> Deep Dives -> Bottlenecks & Tradeoffs)
 - Rapid **Back-of-the-Envelope Estimation** (DAU -> QPS, read/write ratio, storage growth, bandwidth, cache memory)
 - Explicit **Tradeoff Matrices** across Consistency, Latency, Throughput, Cost, and Operational Complexity
 - Follow-up questions an interviewer might ask
 
 ---
 
-## 1. 45-Minute SDE2 System Design Execution Blueprint
+## 1. 45-Minute  System Design Execution Blueprint
 
 ```text
 [00–05m] Functional & Non-Functional Requirements + Scale/Capacity Math
@@ -46,7 +46,7 @@ You should be able to execute:
 
 ---
 
-## 3. SDE2 Interview Follow-Up Questions & Answers
+## 3.  Interview Follow-Up Questions & Answers
 
 **Q1. How do you avoid getting bogged down in one component (like drawing a custom auth server or Kafka internals) for 25 minutes?**
 State a clear boundary upfront: *"I'll use a standard JWT/OAuth2 edge gateway for auth and a durable partitioned log for async events—happy to deep-dive either if you'd like, or focus first on the data model, sharding, and hot-key handling."* Always anchor deep dives on the **highest-risk bottlenecks** of that specific problem.
@@ -57,8 +57,8 @@ Never get defensive—compare both on concrete axes relevant to the prompt:
 2. Explain why `Y` better fits this workload's primary constraint (e.g., latency SLO, write volume, transactional invariants, team/ops cost).
 3. Name the **inflection point** where you *would* switch to `X` (e.g., *"If write QPS exceeds 20K/s on a single primary or cross-shard joins disappear, I'd shard/move that table to Y"*).
 
-**Q3. What makes a system design answer sound like an SDE2 / Staff engineer rather than a junior engineer?**
-Junior answers list buzzwords ("add Redis, Kafka, Kubernetes, microservices"). Senior/SDE2 answers explain **why** each component is placed there, **what breaks** when it fails or gets hot, **how retries/idempotency/timeouts** interact, and **what metric/alert** tells you it's degrading.
+**Q3. What makes a system design answer sound like an  / Staff engineer rather than a junior engineer?**
+Junior answers list buzzwords ("add Redis, Kafka, Kubernetes, microservices"). Senior/ answers explain **why** each component is placed there, **what breaks** when it fails or gets hot, **how retries/idempotency/timeouts** interact, and **what metric/alert** tells you it's degrading.
 
 ---
 
@@ -158,7 +158,7 @@ A system can be **concurrent without being parallel** (single-core async I/O han
 
 <!-- HLD_CODE_TAB -->
 
-# C++ Capacity Estimator & Architecture Tradeoff Scorer — SDE2 LLD Implementation
+# C++ Capacity Estimator & Architecture Tradeoff Scorer —  LLD Implementation
 
 We'll implement a clean **Back-of-the-Envelope Capacity Estimator & Architecture Tradeoff Evaluator** in C++17 demonstrating:
 1. **Scale Math Calculator** computing average/peak QPS, daily/annual storage footprint, and suggested cache sizing (e.g., 20% working-set rule)
@@ -308,7 +308,7 @@ g++ -std=c++17 capacity_tradeoff_evaluator.cpp -o capacity_tradeoff_evaluator
 
 ---
 
-## 4. Key C++ & SDE2 Walkthrough
+## 4. Key C++ &  Walkthrough
 
 - **Quantitative Scale Framing:** Translating user counts and per-user actions into concrete QPS and GB/year numbers grounds architecture choices in reality rather than guesswork.
 - **Explicit Tradeoff Scoring:** Makes the cost of every design choice visible—such as trading `opsSimplicity` and `strongConsistency` for higher `writeThroughput` when moving to sharded/event-driven architectures.

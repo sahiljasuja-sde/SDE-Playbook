@@ -5,7 +5,7 @@ subsection: "HLD Examples - Global Systems and Resilience"
 tags: [hld, system-design, example, q36]
 ---
 
-# Q36: Design a Multi-Region Active-Active Service — Comprehensive SDE2 HLD Interview Guide
+# Q36: Design a Multi-Region Active-Active Service — Comprehensive  HLD Interview Guide
 
 ## 1. Problem Overview & Interview Positioning
 A multi-region active-active service runs live read/write workloads simultaneously across multiple geographic regions (e.g., `US-East`, `EU-West`, `AP-East`), serving local users with low latency while replicating state asynchronously across regions and surviving full regional/datacenter outages with zero or minimal downtime.
