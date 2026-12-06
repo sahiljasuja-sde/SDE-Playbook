@@ -61,3 +61,22 @@ Curated resources for OOP, SOLID, design patterns, UML, concurrency, and machine
 | **Design Patterns: Elements of Reusable Object-Oriented Software** | Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides | Original reference for the classic GoF patterns |
 | **C++ Concurrency in Action** | Anthony Williams | Practical C++ threads, synchronization, atomics, and concurrent structures |
 
+## GeeksforGeeks LLD Guides and Case Studies
+
+### Foundations and design principles
+
+- [Low-Level Design (LLD) overview](https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/)
+- [Different types of low-level design](https://www.geeksforgeeks.org/system-design/different-types-of-low-level-design-in-system-design/)
+- [Complete system design roadmap](https://www.geeksforgeeks.org/system-design/complete-roadmap-to-learn-system-design/)
+- [SOLID principles with real-life examples](https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/)
+- [Dependency Inversion Principle](https://www.geeksforgeeks.org/system-design/dependecy-inversion-principle-solid/)
+- [Software design patterns tutorial](https://www.geeksforgeeks.org/system-design/software-design-patterns/)
+
+### Machine-coding and interview case studies
+
+- [Elevator system LLD](https://www.geeksforgeeks.org/system-design/elevator-system-low-level-design-lld/)
+- [Parking lot system](https://www.geeksforgeeks.org/system-design/designing-parking-lot-garage-system-system-design/)
+- [Tic-Tac-Toe LLD](https://www.geeksforgeeks.org/system-design/low-level-design-of-tic-tac-toe-system-design/)
+- [Splitwise backend design](https://www.geeksforgeeks.org/system-design/system-design-of-backend-for-expense-sharing-apps-like-splitwise/)
+- [BookMyShow / ticket booking LLD reference](https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/)
+

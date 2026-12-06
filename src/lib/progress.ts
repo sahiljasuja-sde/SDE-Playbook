@@ -3,9 +3,22 @@ import { STUDY_DESK_STORAGE_KEY } from './studyDesk'
 export type TopicStatus = 'unsolved' | 'revision' | 'mastered'
 
 export const STATUS_KEY_PREFIX = 'status:'
+export const IMPORTANT_KEY_PREFIX = 'important:'
+export const PROGRESS_UPDATED_EVENT = 'sde-playbook-progress-updated'
 
 export function topicStatusKey(section: string, slug: string) {
   return `${STATUS_KEY_PREFIX}${section}/${slug}`
+}
+
+export function isTopicImportant(section: string, slug: string) {
+  return localStorage.getItem(`${IMPORTANT_KEY_PREFIX}${section}/${slug}`) === 'true'
+}
+
+export function setTopicImportant(section: string, slug: string, important: boolean) {
+  const key = `${IMPORTANT_KEY_PREFIX}${section}/${slug}`
+  if (important) localStorage.setItem(key, 'true')
+  else localStorage.removeItem(key)
+  window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
 }
 
 export function getTopicStatus(section: string, slug: string): TopicStatus {
@@ -49,11 +62,13 @@ export function cycleTopicStatus(section: string, slug: string): TopicStatus {
   const current = getTopicStatus(section, slug)
   const next: TopicStatus = current === 'unsolved' ? 'revision' : current === 'revision' ? 'mastered' : 'unsolved'
   setTopicStatus(section, slug, next)
+  window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
   return next
 }
 
 export function collectProgressBackup() {
   const statuses: Record<string, TopicStatus> = {}
+  const important: Record<string, boolean> = {}
   const milestones: Record<string, boolean[]> = {}
   const notes: Record<string, string> = {}
   const studyDesk = localStorage.getItem(STUDY_DESK_STORAGE_KEY)
@@ -66,6 +81,8 @@ export function collectProgressBackup() {
       if (value === 'unsolved' || value === 'revision' || value === 'mastered') {
         statuses[key.slice(STATUS_KEY_PREFIX.length)] = value
       }
+    } else if (key.startsWith(IMPORTANT_KEY_PREFIX)) {
+      if (localStorage.getItem(key) === 'true') important[key.slice(IMPORTANT_KEY_PREFIX.length)] = true
     } else if (key.startsWith('milestones:')) {
       try { milestones[key.slice('milestones:'.length)] = JSON.parse(localStorage.getItem(key) || '[]') } catch { /* ignore invalid milestone data */ }
     } else if (key.startsWith('notes:')) {
@@ -78,6 +95,7 @@ export function collectProgressBackup() {
     version: 1,
     exportedAt: new Date().toISOString(),
     statuses,
+    important,
     milestones,
     notes,
     studyDesk,
@@ -118,6 +136,14 @@ export function mergeProgressBackup(data: unknown) {
     }
   })
 
+  if (backup.important && typeof backup.important === 'object') {
+    Object.entries(backup.important as Record<string, unknown>).forEach(([route, important]) => {
+      const key = `${IMPORTANT_KEY_PREFIX}${route}`
+      if (important === true) localStorage.setItem(key, 'true')
+      else if (important === false) localStorage.removeItem(key)
+    })
+  }
+
   if (backup.milestones && typeof backup.milestones === 'object') {
     Object.entries(backup.milestones as Record<string, unknown>).forEach(([topic, values]) => {
       if (Array.isArray(values)) localStorage.setItem(`milestones:${topic}`, JSON.stringify(values))
@@ -131,4 +157,5 @@ export function mergeProgressBackup(data: unknown) {
   }
 
   if (studyDesk) localStorage.setItem(STUDY_DESK_STORAGE_KEY, studyDesk)
+  window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
 }

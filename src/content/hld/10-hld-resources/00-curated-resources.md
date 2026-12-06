@@ -63,3 +63,32 @@ tags: [hld, resources]
 | **ZooKeeper: Wait-Free Coordination for Internet-Scale Systems** (2010) | Hunt et al. (Yahoo!) | Hierarchical namespace (`znodes`), ephemeral nodes, watches, and ZAB atomic broadcast for leader election and configuration management. | [USENIX – ZooKeeper](https://www.usenix.org/legacy/event/atc10/tech/full_papers/Hunt.pdf) |
 | **Kafka: A Distributed Messaging System for Log Processing** (2011) | Kreps, Narkhede, Rao (LinkedIn) | Partitioned append-only commit log, sequential disk I/O + OS pagecache + `sendfile` zero-copy, consumer offset tracking. | [Kafka Paper (PDF)](https://notes.stephenholiday.com/Kafka.pdf) |
 | **Spanner: Google's Globally-Distributed Database** (2012) | Corbett et al. (Google) | External consistency (linearizability) across global datacenters using **TrueTime** GPS/atomic-clock bounded uncertainty intervals + Paxos groups + 2PC. | [Google Research – Spanner](https://research.google/pubs/spanner-googles-globally-distributed-database/) |
+
+## 5. GeeksforGeeks HLD Guides and Case Studies
+
+### Frameworks and core concepts
+
+- [High-Level Design (HLD) overview](https://www.geeksforgeeks.org/system-design/what-is-high-level-design-learn-system-design/)
+- [Complete system design roadmap](https://www.geeksforgeeks.org/system-design/complete-roadmap-to-learn-system-design/)
+- [System design concepts for interview preparation](https://www.geeksforgeeks.org/system-design/5-common-system-design-concepts-for-interview-preparation/)
+- [How to answer a system design interview problem](https://www.geeksforgeeks.org/system-design/how-to-answer-a-system-design-interview-problem/)
+- [How to crack the system design interview round](https://www.geeksforgeeks.org/system-design/how-to-crack-system-design-round-in-interviews/)
+
+### HLD building blocks
+
+- [CAP theorem](https://www.geeksforgeeks.org/system-design/cap-theorem-in-system-design/)
+- [Sharding vs. consistent hashing](https://www.geeksforgeeks.org/system-design/sharding-vs-consistent-hashing/)
+- [Rate limiting](https://www.geeksforgeeks.org/system-design/rate-limiting-in-system-design/)
+- [System design optimization techniques](https://www.geeksforgeeks.org/system-design/optimization-techniques-for-system-design/)
+- [Caching strategies for APIs](https://www.geeksforgeeks.org/system-design/caching-strategies-for-api/)
+- [Redis vs. Kafka](https://www.geeksforgeeks.org/system-design/redis-vs-kafka/)
+
+### Interview case studies
+
+- [URL shortener / TinyURL](https://www.geeksforgeeks.org/system-design/system-design-url-shortening-service/)
+- [Facebook Messenger](https://www.geeksforgeeks.org/system-design/desiging-facebook-messenger-system-design-interview/)
+- [Dropbox](https://www.geeksforgeeks.org/system-design/design-dropbox-a-system-design-interview-question/)
+- [Twitter / social feed](https://www.geeksforgeeks.org/interview-experiences/design-twitter-a-system-design-interview-question/)
+- [Netflix](https://www.geeksforgeeks.org/system-design/system-design-netflix-a-complete-architecture/)
+- [Uber](https://www.geeksforgeeks.org/system-design/system-design-of-uber-app-uber-system-architecture/)
+- [BookMyShow / ticket booking](https://www.geeksforgeeks.org/system-design/design-bookmyshow-a-system-design-interview-question/)

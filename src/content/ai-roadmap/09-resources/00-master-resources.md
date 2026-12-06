@@ -80,3 +80,19 @@ Videos, papers, engineering articles, official documentation, and interactive re
 - [LLM Visualization](https://bbycroft.net/llm) — Interactive view of embeddings, attention, MLP blocks, and token sampling.
 - [Hugging Face Agents Course](https://huggingface.co/learn/agents-course) — Hands-on agent building, tool use, and evaluation.
 
+## AI Engineer roadmaps and courses
+
+### End-to-end roadmaps
+
+- [AI Engineer Roadmap 2026 — Design Rounds](https://designrounds.in/learn/ai-engineering-roadmap) — LLM applications, RAG, agents, evaluation, and production system design.
+- [AI Engineer Roadmap 2026 — Techsnap](https://techsnap.in/roadmaps/ai-engineer-path) — A staged path through foundations, LLM engineering, agents, evaluations, and deployment.
+- [AI Engineering Roadmap — dataskew](https://dataskew.io/roadmaps/ai-engineering/) — Python and ML prerequisites through transformers, post-training, and prompt engineering.
+- [AI Engineer Roadmap 2026 — AI Scholars](https://www.aischolars.in/blog/ai-engineer-roadmap-2026) — Learning tracks for beginners and experienced professionals transitioning into AI.
+
+### Project-driven curricula and courses
+
+- [Complete AI Engineer Bootcamp 2026](https://github.com/vivianaranha/complete-ai-engineer-bootcamp-2026) — Open-source curriculum with ML, RAG, agents, evaluation, and deployment projects.
+- [AI Roadmap 2026](https://github.com/h9-tec/ai-roadmap-2026) — Practical learning path across foundations, LLM engineering, agents, evaluation, and LLMOps.
+- [Turing College AI Engineering programme](https://www.turingcollege.com/curriculum/ai-engineering-bildungsgutschein) — Sprints on LLMs, RAG, agents, MCP, and a capstone project.
+- [Production AI Agents with LangChain and LangGraph](https://www.udemy.com/course/production-ai-agents/) — Hands-on agent workflows, guardrails, evaluation, and API deployment.
+

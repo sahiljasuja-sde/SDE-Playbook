@@ -1545,6 +1545,29 @@ a {
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent);
 }
 
+.topic-link-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.important-marker {
+  flex: 0 0 auto;
+  color: #fbbf24;
+}
+
+.saved-topic-group {
+  margin-bottom: 14px;
+}
+
+.saved-topic-heading {
+  padding: 8px 8px 5px;
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
 .center-pane {
   min-width: 0;
   background: var(--canvas);
@@ -2028,32 +2051,51 @@ footer a:hover {
   background: #10b981;
 }
 
-.revision-filter {
+.sidebar-views {
+  display: grid;
+  grid-template-columns: .8fr 1.15fr 1fr;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.sidebar-views button {
   width: 100%;
   height: 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 8px 0;
   border: 1px solid var(--border);
   border-radius: 7px;
   background: transparent;
   color: var(--muted);
-  padding: 0 8px;
-  font-size: 11px;
+  padding: 0 5px;
+  font-size: 10px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.revision-filter.selected {
+.sidebar-views button.selected {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+}
+
+.sidebar-views button.selected.important {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, .45);
+  background: rgba(251, 191, 36, .07);
+}
+
+.sidebar-views button.selected.revision {
   color: #f59e0b;
   border-color: rgba(245, 158, 11, .45);
   background: rgba(245, 158, 11, .07);
 }
 
-.revision-filter span {
+.sidebar-views button span {
   border-radius: 999px;
   background: var(--track);
-  padding: 1px 6px;
+  padding: 1px 4px;
 }
 
 .reader-toolbar {
@@ -2066,6 +2108,7 @@ footer a:hover {
 
 .article-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
 }
@@ -2086,6 +2129,18 @@ footer a:hover {
 
 .tool-button:hover {
   color: var(--text);
+}
+
+.tool-button.selected.important-toggle {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, .45);
+  background: rgba(251, 191, 36, .07);
+}
+
+.tool-button.selected.revision-toggle {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, .45);
+  background: rgba(245, 158, 11, .07);
 }
 
 .status-pill {

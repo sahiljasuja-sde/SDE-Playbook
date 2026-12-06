@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, BookOpen, Braces, Building2, ChevronLeft, ChevronRight, Download, FileText, Highlighter, Map as MapIcon, Menu, MessagesSquare, Moon, Network, NotebookPen, Printer, Search, Sparkles, StickyNote, Sun, Target, Upload, Boxes, Cpu } from 'lucide-react'
+import { ArrowRight, BookOpen, Braces, Building2, ChevronLeft, ChevronRight, Download, FileText, Highlighter, Map as MapIcon, Menu, MessagesSquare, Moon, Network, NotebookPen, Printer, RotateCcw, Search, Sparkles, Star, StickyNote, Sun, Target, Upload, Boxes, Cpu } from 'lucide-react'
 import { sections, SITE_CONFIG } from './config/sections.config'
-import { collectProgressBackup, cycleTopicStatus, getTopicStatus, mergeProgressBackup } from './lib/progress'
+import { collectProgressBackup, cycleTopicStatus, getTopicStatus, isTopicImportant, mergeProgressBackup, PROGRESS_UPDATED_EVENT, setTopicImportant, setTopicStatus } from './lib/progress'
 import { getSection, getTopic, getTopicsForSection, topics } from './lib/content'
 import type { Topic } from './lib/content'
 import type { TopicStatus } from './lib/progress'
@@ -59,6 +59,10 @@ function folderLabel(value: string) {
     .replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
 }
 
+function topicKey(topic: Pick<Topic, 'section' | 'slug'>) {
+  return `${topic.section}/${topic.slug}`
+}
+
 function useMobileLayout() {
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   useEffect(() => {
@@ -73,7 +77,8 @@ function useMobileLayout() {
 function TopicLinks({ items }: { items: Topic[] }) {
   return <div className="topic-links">{items.map((topic) => {
     const status = getTopicStatus(topic.section, topic.slug)
-    return <NavLink key={topic.slug} to={`/${topic.section}/${topic.slug}`} className={({ isActive }) => isActive ? 'topic-link active' : 'topic-link'}><span className={`status-dot ${status}`} /><span>{topic.frontmatter.title}</span></NavLink>
+    const important = isTopicImportant(topic.section, topic.slug)
+    return <NavLink key={topicKey(topic)} to={`/${topic.section}/${topic.slug}`} className={({ isActive }) => isActive ? 'topic-link active' : 'topic-link'}><span className={`status-dot ${status}`} /><span className="topic-link-title">{topic.frontmatter.title}</span>{important && <Star className="important-marker" size={12}/>}</NavLink>
   })}</div>
 }
 
@@ -284,7 +289,7 @@ function LeftSidebar({ sectionSlug, activeTopicSlug, open, setOpen }: { sectionS
   const activeTopic = getTopic(sectionSlug, activeTopicSlug)
   const [filter, setFilter] = useState('')
   const [difficulty, setDifficulty] = useState('All')
-  const [revisionOnly, setRevisionOnly] = useState(false)
+  const [topicView, setTopicView] = useState<'all' | 'important' | 'revision'>('all')
   const activeFolders = activeTopic?.folderPath.map((_, index) => {
     const path = activeTopic.folderPath.slice(0, index + 1).join('/')
     return [path, true]
@@ -298,29 +303,66 @@ function LeftSidebar({ sectionSlug, activeTopicSlug, open, setOpen }: { sectionS
   const setExpanded = (update: (old: Record<string, boolean>) => Record<string, boolean>) => {
     setFolderExpansion({ topicSlug: activeTopicSlug, folders: update(expanded) })
   }
-  const visibleTopics = sectionTopics.filter((topic) =>
+  const [progressVersion, setProgressVersion] = useState(0)
+  useEffect(() => {
+    const refreshProgress = () => setProgressVersion((version) => version + 1)
+    window.addEventListener(PROGRESS_UPDATED_EVENT, refreshProgress)
+    window.addEventListener('storage', refreshProgress)
+    return () => {
+      window.removeEventListener(PROGRESS_UPDATED_EVENT, refreshProgress)
+      window.removeEventListener('storage', refreshProgress)
+    }
+  }, [])
+  const topicStatuses = useMemo(() => new Map(topics.map((topic) => [
+    topicKey(topic),
+    getTopicStatus(topic.section, topic.slug),
+  ])), [progressVersion])
+  const importantKeys = useMemo(() => new Set(topics
+    .filter((topic) => isTopicImportant(topic.section, topic.slug))
+    .map(topicKey)), [progressVersion])
+  const viewTopics = topicView === 'all'
+    ? sectionTopics
+    : topics.filter((topic) => topicView === 'important'
+      ? importantKeys.has(topicKey(topic))
+      : topicStatuses.get(topicKey(topic)) === 'revision')
+  const visibleTopics = viewTopics.filter((topic) =>
     topic.frontmatter.title.toLowerCase().includes(filter.toLowerCase())
-    && (difficulty === 'All' || topic.frontmatter.difficulty === difficulty)
-    && (!revisionOnly || getTopicStatus(topic.section, topic.slug) === 'revision'),
+    && (difficulty === 'All' || topic.frontmatter.difficulty === difficulty),
   )
-  const { folders, rootTopics } = buildTopicTree(visibleTopics)
-  const mastered = sectionTopics.filter((topic) => getTopicStatus(topic.section, topic.slug) === 'mastered').length
-  const revision = sectionTopics.filter((topic) => getTopicStatus(topic.section, topic.slug) === 'revision').length
+  const { folders, rootTopics } = buildTopicTree(topicView === 'all' ? visibleTopics : [])
+  const savedTopicGroups = topicView === 'all' ? [] : visibleTopics.reduce<Record<string, Topic[]>>((groups, topic) => {
+    groups[topic.section] = [...(groups[topic.section] || []), topic]
+    return groups
+  }, {})
+  const mastered = sectionTopics.filter((topic) => topicStatuses.get(topicKey(topic)) === 'mastered').length
+  const sectionRevision = sectionTopics.filter((topic) => topicStatuses.get(topicKey(topic)) === 'revision').length
+  const revision = [...topicStatuses.values()].filter((status) => status === 'revision').length
+  const importantCount = importantKeys.size
   const percent = sectionTopics.length ? Math.round((mastered / sectionTopics.length) * 100) : 0
+  const heading = topicView === 'all' ? section?.label : topicView === 'important' ? 'Important Topics' : 'Revision Queue'
   return <aside className={`left-sidebar ${open ? 'open' : 'closed'}`}>
     <button className="collapse-edge left-collapse" onClick={() => setOpen(!open)} aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}>{open ? <ChevronLeft size={15}/> : <ChevronRight size={15}/>}</button>
     {open && <div className="sidebar-inner">
-      <div className="sidebar-heading"><span>{section?.label}</span><span>{sectionTopics.length} topics</span></div>
+      <div className="sidebar-heading"><span>{heading}</span><span>{viewTopics.length} topics</span></div>
       <div className="sidebar-search"><Search size={14}/><input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter topics…"/></div>
       <div className="filter-row">{['All','Easy','Medium','Hard'].map((item) => <button key={item} onClick={() => setDifficulty(item)} className={difficulty === item ? 'selected' : ''}>{item}</button>)}</div>
-      <button className={`revision-filter ${revisionOnly ? 'selected' : ''}`} onClick={() => setRevisionOnly((value) => !value)}>Needs Revision <span>{revision}</span></button>
-      <div className="progress-block">
-        <div className="progress-label"><span>Progress</span><strong>{mastered} mastered · {revision} revision</strong></div>
-        <div className="progress-track"><div style={{ width: `${percent}%` }}/></div>
+      <div className="sidebar-views" role="tablist" aria-label="Topic lists">
+        <button type="button" role="tab" aria-selected={topicView === 'all'} className={topicView === 'all' ? 'selected' : ''} onClick={() => setTopicView('all')}>All <span>{sectionTopics.length}</span></button>
+        <button type="button" role="tab" aria-selected={topicView === 'important'} className={topicView === 'important' ? 'selected important' : ''} onClick={() => setTopicView('important')}>Important <span>{importantCount}</span></button>
+        <button type="button" role="tab" aria-selected={topicView === 'revision'} className={topicView === 'revision' ? 'selected revision' : ''} onClick={() => setTopicView('revision')}>Revision <span>{revision}</span></button>
       </div>
+      {topicView === 'all' && <div className="progress-block">
+        <div className="progress-label"><span>Progress</span><strong>{mastered} mastered · {sectionRevision} revision</strong></div>
+        <div className="progress-track"><div style={{ width: `${percent}%` }}/></div>
+      </div>}
       <div className="topic-tree">
-        {rootTopics.length > 0 && <TopicLinks items={rootTopics} />}
-        <FolderGroups folders={folders} expanded={expanded} setExpanded={setExpanded} />
+        {topicView === 'all' ? <>
+          {rootTopics.length > 0 && <TopicLinks items={rootTopics} />}
+          <FolderGroups folders={folders} expanded={expanded} setExpanded={setExpanded} />
+        </> : Object.entries(savedTopicGroups).map(([savedSection, items]) => <div className="saved-topic-group" key={savedSection}>
+          <div className="saved-topic-heading">{getSection(savedSection)?.label || savedSection}</div>
+          <TopicLinks items={items} />
+        </div>)}
       </div>
     </div>}
   </aside>
@@ -380,6 +422,7 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
   const slug = params['*'] || params.slug
   const topic = getTopic(section || '', slug || '')
   const [status, setStatus] = useState<TopicStatus>(() => topic ? getTopicStatus(topic.section, topic.slug) : 'unsolved')
+  const [important, setImportant] = useState(() => topic ? isTopicImportant(topic.section, topic.slug) : false)
   const [notesOpen, setNotesOpen] = useState(false)
   const [notes, setNotes] = useState(() => topic ? getTopicNotes(topic.section, topic.slug) : '')
   const [highlightMessage, setHighlightMessage] = useState('')
@@ -393,6 +436,7 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
   useEffect(() => {
     if (topic) {
       setStatus(getTopicStatus(topic.section, topic.slug))
+      setImportant(isTopicImportant(topic.section, topic.slug))
       setNotes(getTopicNotes(topic.section, topic.slug))
       setNotesOpen(false)
     }
@@ -403,6 +447,17 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
   if (location.pathname !== canonicalPath) return <Navigate to={canonicalPath} replace />
 
   const cycleStatus = () => setStatus(cycleTopicStatus(topic.section, topic.slug))
+  const toggleRevision = () => {
+    const nextStatus: TopicStatus = status === 'revision' ? 'unsolved' : 'revision'
+    setTopicStatus(topic.section, topic.slug, nextStatus)
+    setStatus(nextStatus)
+    window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
+  }
+  const toggleImportant = () => {
+    const nextImportant = !important
+    setTopicImportant(topic.section, topic.slug, nextImportant)
+    setImportant(nextImportant)
+  }
   const saveNotes = (value: string) => {
     setNotes(value)
     localStorage.setItem(`notes:${topic.section}/${topic.slug}`, value)
@@ -457,6 +512,8 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
       <button className="mobile-toc-button" onClick={() => setRightOpenMobile(true)}>On this page</button>
       <div className="article-actions">
         <button className={`status-pill ${status}`} onClick={cycleStatus} title="Cycle: Unsolved → Needs Revision → Mastered"><span />{statusLabel}</button>
+        <button className={`tool-button ${important ? 'selected important-toggle' : ''}`} onClick={toggleImportant} aria-pressed={important}><Star size={14}/>{important ? 'Important' : 'Mark Important'}</button>
+        <button className={`tool-button ${status === 'revision' ? 'selected revision-toggle' : ''}`} onClick={toggleRevision} aria-pressed={status === 'revision'}><RotateCcw size={14}/>{status === 'revision' ? 'Remove Revision' : 'Add to Revision'}</button>
         <button className="tool-button" onClick={() => setNotesOpen((value) => !value)}><StickyNote size={14}/>Notes</button>
         <button className="tool-button" onClick={saveSelectedHighlight}><Highlighter size={14}/>Highlight</button>
         <button className="tool-button" onClick={() => window.print()}><Printer size={14}/>Export PDF</button>
