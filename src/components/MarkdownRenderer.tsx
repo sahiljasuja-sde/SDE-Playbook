@@ -1,4 +1,6 @@
 import { isValidElement, useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { PROGRESS_UPDATED_EVENT } from '../lib/progressEvents'
+import { getProgressValue, setProgressValue } from '../lib/progressStorage'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
@@ -121,18 +123,18 @@ export function MarkdownRenderer({ markdown, storageKey }: { markdown: string; s
     const root = document.querySelector('.markdown-body')
     if (!root) return
     let saved: boolean[] = []
-    let savedValue = localStorage.getItem(checklistStorageKey)
+    let savedValue = getProgressValue(checklistStorageKey)
     if (!hasCompanyTabs && savedValue === null && storageKey.startsWith('milestones:lld/10-roadmap-40-problems/')) {
       const topicParts = storageKey.slice('milestones:'.length).split('/')
       const legacyKey = `milestones:lld/10-roadmap-40-problems/${topicParts[topicParts.length - 1]}`
-      savedValue = localStorage.getItem(legacyKey)
-      if (savedValue !== null) localStorage.setItem(checklistStorageKey, savedValue)
+      savedValue = getProgressValue(legacyKey)
+      if (savedValue !== null) setProgressValue(checklistStorageKey, savedValue)
     }
     if (!hasCompanyTabs && savedValue === null && storageKey.split('/').length > 2) {
       const firstSlash = storageKey.indexOf('/')
       const legacyKey = `${storageKey.slice(0, firstSlash)}/${storageKey.slice(storageKey.lastIndexOf('/') + 1)}`
-      savedValue = localStorage.getItem(legacyKey)
-      if (savedValue !== null) localStorage.setItem(checklistStorageKey, savedValue)
+      savedValue = getProgressValue(legacyKey)
+      if (savedValue !== null) setProgressValue(checklistStorageKey, savedValue)
     }
     try { saved = JSON.parse(savedValue || '[]') } catch { saved = [] }
     const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'))
@@ -141,7 +143,8 @@ export function MarkdownRenderer({ markdown, storageKey }: { markdown: string; s
       box.disabled = false
       box.addEventListener('change', () => {
         const values = boxes.map((item) => item.checked)
-        localStorage.setItem(checklistStorageKey, JSON.stringify(values))
+        setProgressValue(checklistStorageKey, JSON.stringify(values))
+        window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
       })
     })
   }, [checklistStorageKey, displayedMarkdown, hasCompanyTabs, storageKey])

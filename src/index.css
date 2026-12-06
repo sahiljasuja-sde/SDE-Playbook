@@ -72,8 +72,9 @@ a {
   z-index: 50;
   height: 56px;
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 240px;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
   align-items: center;
+  gap: 8px;
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--elevated) 94%, transparent);
   backdrop-filter: blur(14px);
@@ -83,13 +84,13 @@ a {
   display: flex;
   align-items: center;
   height: 100%;
-  padding-left: 20px;
+  padding-left: 14px;
 }
 
 .brand {
   color: var(--text);
   text-decoration: none;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: -.045em;
   white-space: nowrap;
@@ -97,10 +98,11 @@ a {
 
 .section-tabs {
   height: 100%;
+  min-width: 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -110,16 +112,17 @@ a {
 }
 
 .nav-tab {
-  height: 36px;
+  height: 34px;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 9px;
+  gap: 5px;
+  padding: 0 6px;
   border-radius: 7px;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 520;
 }
 
@@ -136,13 +139,15 @@ a {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 7px;
-  padding-right: 16px;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding-right: 12px;
 }
 
 .icon-button {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -165,23 +170,29 @@ a {
 }
 
 .search-trigger {
-  height: 34px;
+  height: 30px;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--canvas);
   color: var(--muted);
-  padding: 0 7px 0 9px;
+  padding: 0 6px 0 8px;
+  font-size: 11px;
   cursor: pointer;
+}
+
+.search-trigger .search-label {
+  display: none;
 }
 
 .search-trigger kbd {
   border: 1px solid var(--border);
   border-bottom-color: var(--subtle);
   border-radius: 5px;
-  padding: 2px 5px;
+  padding: 1px 4px;
   font-size: 10px;
   background: var(--elevated);
 }
@@ -2301,7 +2312,8 @@ footer a:hover {
 
 @media (max-width: 1024px) {
   .top-nav {
-    grid-template-columns: 180px minmax(0, 1fr) 190px;
+    grid-template-columns: 145px minmax(0, 1fr) auto;
+    gap: 6px;
   }
 
   .landing-hero {

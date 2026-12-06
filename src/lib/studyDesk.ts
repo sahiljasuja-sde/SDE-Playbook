@@ -1,3 +1,6 @@
+import { PROGRESS_UPDATED_EVENT } from './progressEvents'
+import { getProgressValue, setProgressValue } from './progressStorage'
+
 export const STUDY_DESK_STORAGE_KEY = 'study-desk:v1'
 
 export interface WeeklyStudyBlock {
@@ -89,9 +92,9 @@ function isStudyHighlight(value: unknown): value is StudyHighlight {
       && typeof value.source.title === 'string')
 }
 
-export function loadStudyDesk(): { data: StudyDeskData; error: string | null } {
+export function loadStudyDesk(uid?: string | null): { data: StudyDeskData; error: string | null } {
   try {
-    const stored = localStorage.getItem(STUDY_DESK_STORAGE_KEY)
+    const stored = getProgressValue(STUDY_DESK_STORAGE_KEY, uid)
     if (stored === null) return { data: EMPTY_STUDY_DESK, error: null }
 
     const parsed: unknown = JSON.parse(stored)
@@ -118,8 +121,9 @@ export function loadStudyDesk(): { data: StudyDeskData; error: string | null } {
   }
 }
 
-export function saveStudyDesk(data: StudyDeskData) {
-  localStorage.setItem(STUDY_DESK_STORAGE_KEY, JSON.stringify(data))
+export function saveStudyDesk(data: StudyDeskData, uid?: string | null) {
+  setProgressValue(STUDY_DESK_STORAGE_KEY, JSON.stringify(data), uid)
+  window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
 }
 
 export function createStudyDeskId() {

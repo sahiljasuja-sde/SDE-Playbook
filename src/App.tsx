@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, BookOpen, Braces, Building2, ChevronLeft, ChevronRight, Download, FileText, Highlighter, Map as MapIcon, Menu, MessagesSquare, Moon, Network, NotebookPen, Printer, RotateCcw, Search, Sparkles, Star, StickyNote, Sun, Target, Upload, Boxes, Cpu } from 'lucide-react'
+import { AlertCircle, ArrowRight, BookOpen, Braces, Building2, ChevronLeft, ChevronRight, Download, FileText, Highlighter, Map as MapIcon, Menu, MessagesSquare, Moon, Network, NotebookPen, Printer, RefreshCw, RotateCcw, Search, Sparkles, Star, StickyNote, Sun, Target, Upload, X, Boxes, Cpu } from 'lucide-react'
 import { sections, SITE_CONFIG } from './config/sections.config'
 import { collectProgressBackup, cycleTopicStatus, getTopicStatus, isTopicImportant, mergeProgressBackup, PROGRESS_UPDATED_EVENT, setTopicImportant, setTopicStatus } from './lib/progress'
 import { getSection, getTopic, getTopicsForSection, topics } from './lib/content'
@@ -9,6 +9,18 @@ import type { TopicStatus } from './lib/progress'
 import { MarkdownRenderer } from './components/MarkdownRenderer'
 import { StudyDesk } from './components/StudyDesk'
 import { createStudyDeskId, loadStudyDesk, saveStudyDesk } from './lib/studyDesk'
+import { PROGRESS_SYNC_STATE_EVENT } from './lib/progressEvents'
+import {
+  captureLocalProgressChange,
+  loadLocalProgressState,
+  makeProgressBackup,
+  updateLastVisited,
+} from './lib/progressSync'
+import type { ProgressState } from './lib/progressSync'
+import { ProgressSyncControl } from './components/ProgressSyncControl'
+import { AuthProvider } from './firebase/AuthProvider'
+import { useAuth } from './firebase/useAuth'
+import { getProgressStorageKey, getProgressValue, isProgressStorageKey, setProgressValue } from './lib/progressStorage'
 import './App.css'
 import type { ChangeEvent } from 'react'
 
@@ -99,7 +111,19 @@ function FolderGroups({ folders, expanded, setExpanded, depth = 0 }: { folders: 
   })
 }
 
-function Header({ theme, setTheme, openSearch, onExport, onImport }: { theme: string; setTheme: (v: string) => void; openSearch: () => void; onExport: () => void; onImport: () => void }) {
+function Header({ theme, setTheme, openSearch, onExport, onImport, progress, setProgress, onSyncWarning, dismissSyncWarning, registerRetry, onImportComplete }: {
+  theme: string
+  setTheme: (v: string) => void
+  openSearch: () => void
+  onExport: () => void
+  onImport: () => void
+  progress: ProgressState
+  setProgress: (progress: ProgressState) => void
+  onSyncWarning: (message: string) => void
+  dismissSyncWarning: () => void
+  registerRetry: (retry: () => void) => void
+  onImportComplete: () => void
+}) {
   const [mobile, setMobile] = useState(false)
   useEffect(() => { document.title = `${SITE_CONFIG.title} — ${SITE_CONFIG.subtitle}`; document.documentElement.style.setProperty('--print-title', `"${SITE_CONFIG.title}  /  Sahil Jasuja"`); document.documentElement.style.setProperty('--print-watermark', `"${SITE_CONFIG.title}"`) }, [])
   return <header className="top-nav">
@@ -114,6 +138,7 @@ function Header({ theme, setTheme, openSearch, onExport, onImport }: { theme: st
       <button className="icon-button backup-action" onClick={onExport} aria-label="Export local backup" title="Export local backup"><Download size={16}/></button>
       <button className="icon-button backup-action" onClick={onImport} aria-label="Import local backup" title="Import local backup"><Upload size={16}/></button>
       <button className="icon-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
+      <ProgressSyncControl progress={progress} setProgress={setProgress} onSyncWarning={onSyncWarning} dismissSyncWarning={dismissSyncWarning} registerRetry={registerRetry} onImportComplete={onImportComplete}/>
     </div>
   </header>
 }
@@ -402,7 +427,7 @@ function SearchModal({ open, close }: { open: boolean; close: () => void }) {
 
 function getTopicNotes(section: string, slug: string) {
   const key = `notes:${section}/${slug}`
-  const current = localStorage.getItem(key)
+  const current = getProgressValue(key)
   if (current !== null || !slug.includes('/')) return current || ''
 
   const legacySlug = slug.slice(slug.lastIndexOf('/') + 1)
@@ -410,8 +435,8 @@ function getTopicNotes(section: string, slug: string) {
   if (slug.startsWith('10-roadmap-40-problems/')) {
     legacyKeys.push(`notes:${section}/10-roadmap-40-problems/${legacySlug}`)
   }
-  const legacy = legacyKeys.map((candidate) => localStorage.getItem(candidate)).find((value) => value !== null) ?? null
-  if (legacy !== null) localStorage.setItem(key, legacy)
+  const legacy = legacyKeys.map((candidate) => getProgressValue(candidate)).find((value) => value !== null) ?? null
+  if (legacy !== null) setProgressValue(key, legacy)
   return legacy || ''
 }
 
@@ -451,7 +476,6 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
     const nextStatus: TopicStatus = status === 'revision' ? 'unsolved' : 'revision'
     setTopicStatus(topic.section, topic.slug, nextStatus)
     setStatus(nextStatus)
-    window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
   }
   const toggleImportant = () => {
     const nextImportant = !important
@@ -460,7 +484,8 @@ function TopicPage({ setRightOpenMobile }: { setRightOpenMobile: (v: boolean) =>
   }
   const saveNotes = (value: string) => {
     setNotes(value)
-    localStorage.setItem(`notes:${topic.section}/${topic.slug}`, value)
+    setProgressValue(`notes:${topic.section}/${topic.slug}`, value)
+    window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
   }
   const saveSelectedHighlight = () => {
     const selection = window.getSelection()
@@ -541,7 +566,7 @@ function SectionPage({ leftOpen, setLeftOpen, rightOpen, setRightOpen, rightMobi
   return <><LeftSidebar sectionSlug={sectionSlug} activeTopicSlug={slug} open={leftOpen} setOpen={setLeftOpen}/><main className="center-pane"><TopicPage setRightOpenMobile={setRightMobileOpen}/></main><RightToc open={rightOpen} setOpen={setRightOpen} mobileOpen={rightMobileOpen} setMobileOpen={setRightMobileOpen}/></>
 }
 
-function AppShell() {
+function AppContent({ uid }: { uid: string | null }) {
   const location = useLocation()
   const isMobile = useMobileLayout()
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
@@ -553,7 +578,10 @@ function AppShell() {
   const [rightMobileOpen, setRightMobileOpenState] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [toast, setToast] = useState('')
+  const [progress, setProgress] = useState(() => loadLocalProgressState(uid))
+  const [syncWarning, setSyncWarning] = useState('')
   const importRef = useRef<HTMLInputElement>(null)
+  const retryUploadRef = useRef<() => void>(() => {})
   const sidebarOpen = isMobile
     ? mobileSidebar.pathname === location.pathname && mobileSidebar.open
     : isTopicRoute ? collapsedSidebarPath !== location.pathname : leftOpen
@@ -575,6 +603,28 @@ function AppShell() {
   }
 
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('theme', theme) }, [theme])
+  useEffect(() => {
+    const refreshProgress = () => setProgress(captureLocalProgressChange(location.pathname, uid))
+    const refreshSyncState = () => setProgress(loadLocalProgressState(uid))
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === getProgressStorageKey(uid)) {
+        refreshSyncState()
+        return
+      }
+      if (isProgressStorageKey(event.key, uid)) refreshProgress()
+    }
+    window.addEventListener(PROGRESS_UPDATED_EVENT, refreshProgress)
+    window.addEventListener(PROGRESS_SYNC_STATE_EVENT, refreshSyncState)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(PROGRESS_UPDATED_EVENT, refreshProgress)
+      window.removeEventListener(PROGRESS_SYNC_STATE_EVENT, refreshSyncState)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [location.pathname, uid])
+  useEffect(() => {
+    updateLastVisited(location.pathname, uid)
+  }, [location.pathname, uid])
   useEffect(() => localStorage.setItem('sidebar-open-v2', String(leftOpen)), [leftOpen])
   useEffect(() => localStorage.setItem('toc-open', String(rightOpen)), [rightOpen])
   useEffect(() => { const handler = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearchOpen(true) } }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler) }, [])
@@ -584,8 +634,25 @@ function AppShell() {
     window.setTimeout(() => setToast(''), 3200)
   }
 
+  const reportSyncWarning = useCallback((message: string) => setSyncWarning(message), [])
+  const dismissSyncWarning = useCallback(() => setSyncWarning(''), [])
+  const registerRetry = useCallback((retry: () => void) => {
+    retryUploadRef.current = retry
+  }, [])
+
+  const downloadSyncBackup = () => {
+    const blob = new Blob([JSON.stringify(makeProgressBackup(progress), null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `sde-playbook-progress-${new Date().toISOString().slice(0, 10)}.json`
+    link.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    showToast('Progress backup exported')
+  }
+
   const exportProgress = () => {
-    const backup = collectProgressBackup()
+    const backup = collectProgressBackup(uid)
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
@@ -601,7 +668,7 @@ function AppShell() {
     const file = event.target.files?.[0]
     if (!file) return
     try {
-      mergeProgressBackup(JSON.parse(await file.text()))
+      mergeProgressBackup(JSON.parse(await file.text()), uid)
       showToast('Progress backup imported')
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Could not import backup')
@@ -610,7 +677,39 @@ function AppShell() {
     }
   }
 
-  return <div className="app-shell"><Header theme={theme} setTheme={setTheme} openSearch={() => setSearchOpen(true)} onExport={exportProgress} onImport={() => importRef.current?.click()}/><input ref={importRef} className="hidden-file-input" type="file" accept="application/json,.json" onChange={importProgress}/><div className="layout-grid"><Routes><Route path="/" element={<LandingPage/>}/><Route path="/workspace" element={<StudyDesk/>}/><Route path="/:section/*" element={<SectionPage leftOpen={sidebarOpen} setLeftOpen={setSidebarOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="/:section" element={<SectionPage leftOpen={sidebarOpen} setLeftOpen={setSidebarOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></div><footer><strong>SDE Playbook</strong><span>Sahil Jasuja</span><a href="https://www.linkedin.com/in/sahiljasuja01/" target="_blank" rel="noreferrer">LinkedIn</a></footer><SearchModal open={searchOpen} close={() => setSearchOpen(false)}/>{toast && <div className="toast">{toast}</div>}</div>
+  return <div className="app-shell">
+    <Header
+      theme={theme}
+      setTheme={setTheme}
+      openSearch={() => setSearchOpen(true)}
+      onExport={exportProgress}
+      onImport={() => importRef.current?.click()}
+      progress={progress}
+      setProgress={setProgress}
+      onSyncWarning={reportSyncWarning}
+      dismissSyncWarning={dismissSyncWarning}
+      registerRetry={registerRetry}
+      onImportComplete={() => showToast('Progress backup restored locally')}
+    />
+    <input ref={importRef} className="hidden-file-input" type="file" accept="application/json,.json" onChange={importProgress}/>
+    {syncWarning && <aside className="sync-warning-banner" role="alert">
+      <AlertCircle size={18}/>
+      <div><strong>Cloud sync limit reached or service temporarily unavailable.</strong><p>Your progress is safely stored locally on this device—please try “Upload to Cloud” again later.</p><small>{syncWarning}</small></div>
+      <button onClick={() => retryUploadRef.current()}><RefreshCw size={14}/>Retry Upload</button>
+      <button onClick={downloadSyncBackup}><Download size={14}/>Download JSON Backup</button>
+      <button className="sync-warning-close" aria-label="Dismiss cloud sync warning" onClick={dismissSyncWarning}><X size={15}/></button>
+    </aside>}
+    <div className="layout-grid"><Routes><Route path="/" element={<LandingPage/>}/><Route path="/workspace" element={<StudyDesk/>}/><Route path="/:section/*" element={<SectionPage leftOpen={sidebarOpen} setLeftOpen={setSidebarOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="/:section" element={<SectionPage leftOpen={sidebarOpen} setLeftOpen={setLeftOpen} rightOpen={rightOpen} setRightOpen={setRightOpen} rightMobileOpen={rightMobileOpen} setRightMobileOpen={setRightMobileOpen}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes></div>
+    <footer><strong>SDE Playbook</strong><span>Sahil Jasuja</span><a href="https://www.linkedin.com/in/sahiljasuja01/" target="_blank" rel="noreferrer">LinkedIn</a></footer>
+    <SearchModal open={searchOpen} close={() => setSearchOpen(false)}/>{toast && <div className="toast">{toast}</div>}
+  </div>
 }
 
-export default function App() { return <BrowserRouter basename={import.meta.env.BASE_URL}><AppShell/></BrowserRouter> }
+function AppShell() {
+  const { ready, user } = useAuth()
+  if (!ready) return <div className="app-auth-loading" role="status">Loading your saved progress…</div>
+  const uid = user?.uid ?? null
+  return <AppContent key={uid || 'guest'} uid={uid}/>
+}
+
+export default function App() { return <AuthProvider><BrowserRouter basename={import.meta.env.BASE_URL}><AppShell/></BrowserRouter></AuthProvider> }

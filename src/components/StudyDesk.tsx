@@ -4,6 +4,7 @@ import { ArrowRight, BarChart3, CalendarDays, Check, Highlighter, NotebookPen, P
 import { getSection, topics } from '../lib/content'
 import type { Topic } from '../lib/content'
 import { getTopicStatus } from '../lib/progress'
+import { getProgressValue } from '../lib/progressStorage'
 import {
   createStudyDeskId,
   loadStudyDesk,
@@ -21,7 +22,7 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 
 function getStoredPageNotes() {
   return topics.flatMap((topic) => {
-    const content = localStorage.getItem(`notes:${topic.section}/${topic.slug}`)?.trim()
+    const content = getProgressValue(`notes:${topic.section}/${topic.slug}`)?.trim()
     if (!content) return []
     return [{
       section: topic.section,

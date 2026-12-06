@@ -182,3 +182,499 @@
     border-right-color: var(--border);
   }
 }
+.top-nav {
+  grid-template-columns: 220px minmax(0, 1fr) minmax(400px, auto);
+}
+
+.nav-utils {
+  position: relative;
+}
+
+.account-sync-control {
+  position: relative;
+}
+
+.account-sync-trigger {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.account-sync-trigger:hover,
+.account-sync-trigger[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+.account-sync-trigger.unsynced {
+  border-color: color-mix(in srgb, #e5b878 55%, var(--border));
+}
+
+.sync-trigger-status {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, #60c898 12%, transparent);
+  color: #60c898;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.sync-trigger-status.unsynced {
+  background: color-mix(in srgb, #e5b878 13%, transparent);
+  color: #e5b878;
+}
+
+.app-auth-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: var(--muted);
+}
+
+.account-sync-popover {
+  position: absolute;
+  z-index: 90;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(80vh, 680px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--elevated);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+  color: var(--text);
+}
+
+.account-sync-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.account-sync-heading strong {
+  font-size: 13px;
+}
+
+.account-sync-heading p {
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.account-sync-close {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.account-sync-close:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.account-auth-form {
+  display: grid;
+  gap: 10px;
+}
+
+.account-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--canvas);
+}
+
+.account-auth-tabs button {
+  min-height: 29px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.account-auth-tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.account-auth-form label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 560;
+}
+
+.account-auth-form input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.account-auth-form input:focus {
+  border-color: var(--accent);
+}
+
+.account-sync-primary,
+.account-sync-secondary {
+  width: 100%;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 610;
+  text-align: center;
+  text-decoration: none;
+}
+
+.account-sync-primary {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.account-sync-primary:hover:not(:disabled),
+.account-sync-secondary:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.account-sync-primary:disabled {
+  cursor: wait;
+  opacity: .62;
+}
+
+.account-sync-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.account-sync-text-button:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.firebase-config-notice {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.firebase-config-notice svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.account-sync-muted {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sync-status-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--canvas);
+}
+
+.sync-status-icon {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.sync-status-icon.synced {
+  background: color-mix(in srgb, #60c898 12%, transparent);
+  color: #60c898;
+}
+
+.sync-status-icon.unsynced {
+  background: color-mix(in srgb, #e5b878 14%, transparent);
+  color: #e5b878;
+}
+
+.sync-status-card > div:last-child {
+  min-width: 0;
+}
+
+.sync-status-card strong,
+.sync-status-card small {
+  display: block;
+}
+
+.sync-status-card strong {
+  font-size: 10px;
+}
+
+.sync-status-card small {
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--subtle);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-resume-link {
+  display: block;
+  margin-top: 9px;
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: 10px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.account-resume-link:hover {
+  text-decoration: underline;
+}
+
+.account-sync-signout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 9px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.sync-conflict-card {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, #e5b878 40%, var(--border));
+  border-radius: 8px;
+  background: color-mix(in srgb, #e5b878 6%, var(--canvas));
+}
+
+.sync-conflict-card > strong {
+  font-size: 10px;
+}
+
+.sync-conflict-card > p {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.account-sync-message,
+.account-sync-error {
+  margin: 10px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.account-sync-message {
+  color: #60c898;
+}
+
+.account-sync-error {
+  color: #ef9090;
+}
+
+.account-sync-footnote {
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--subtle);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.account-sync-file-input {
+  display: none;
+}
+
+.sync-warning-banner {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px clamp(14px, 3vw, 32px);
+  border-bottom: 1px solid color-mix(in srgb, #e5b878 35%, var(--border));
+  background: color-mix(in srgb, #e5b878 8%, var(--elevated));
+  color: #e5b878;
+}
+
+.sync-warning-banner > svg {
+  flex: 0 0 auto;
+}
+
+.sync-warning-banner > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.sync-warning-banner strong {
+  font-size: 11px;
+}
+
+.sync-warning-banner p {
+  margin: 3px 0 0;
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.sync-warning-banner small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.sync-warning-banner > button {
+  min-height: 31px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, #e5b878 38%, var(--border));
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.sync-warning-banner > button:hover {
+  background: color-mix(in srgb, #e5b878 10%, transparent);
+}
+
+.sync-warning-banner > button.sync-warning-close {
+  width: 29px;
+  padding: 0;
+}
+
+.spin {
+  animation: progress-sync-spin .9s linear infinite;
+}
+
+@keyframes progress-sync-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+  .top-nav {
+    grid-template-columns: 180px minmax(0, 1fr) minmax(390px, auto);
+  }
+}
+
+@media (max-width: 767px) {
+  .top-nav {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .account-sync-trigger {
+    width: 34px;
+    padding: 0;
+  }
+
+  .account-sync-trigger > span,
+  .account-sync-trigger > svg:last-child {
+    display: none;
+  }
+
+  .account-sync-popover {
+    position: fixed;
+    top: 62px;
+    right: 8px;
+    width: min(360px, calc(100vw - 16px));
+  }
+
+  .sync-warning-banner {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .sync-warning-banner > div {
+    flex-basis: calc(100% - 35px);
+  }
+
+  .sync-warning-banner > button {
+    flex: 1;
+  }
+
+  .sync-warning-banner > button.sync-warning-close {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    flex: 0 0 auto;
+  }
+}
