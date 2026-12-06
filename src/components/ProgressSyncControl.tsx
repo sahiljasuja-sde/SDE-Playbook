@@ -273,6 +273,7 @@ export function ProgressSyncControl({
     </button>
     {open && <div className="account-sync-popover" role="dialog" aria-label="Account and progress sync">
       <div className="account-sync-heading">
+        <span className="coming-soon-pill">Coming Soon :: Cloud storage</span>
         <div><strong>{user ? 'Your account' : 'Optional account'}</strong><p>{user?.email || 'Use an account to back up progress across devices.'}</p></div>
         <button className="account-sync-close" aria-label="Close account and sync" onClick={() => setOpen(false)}><X size={15}/></button>
       </div>
